@@ -6,7 +6,7 @@ The configuration file enables the user to adapt the simulation to ones need, as
 
 * Checking all operational modes (cases) to be analyzed in **simulated_cases**
 
-* Defining batch capacities for system components (PV, storage, genset). The values are always round up to the next batch size (also meaning that an OEM result of 15 kW will be 15kW+batch capacity).
+* If **setting_batch_capacity** is True, then the results of the OEM will be processed in regard to batch capacity sizes. The batch capacities for system components (PV, storage, genset) are defined with _round_to_batch_. The values are always round up to the next batch size (also meaning that an OEM result of 15 kW will be 15kW+batch capacity).
 
 * Defining, whether or not input files are to be used for weather (not jet functional) and demand with **use_input_file_demand** and **use_input_file_weather**. If enabled, the file path should be specified with _input_file_demand_ and _input_file_weather_. For the demand input file, the unit of the data in the .csv file has to be specified (_unit_of_input_file_ Wh/kWh) to normalized the values in regards to the energy system, which performs calculations based on kWh.
 
