@@ -14,6 +14,6 @@ The configuration file enables the user to adapt the simulation to ones need, as
 
 * During simulation, a number of graphs can be generated (**display_graphs_solar**, **display_graphs_demand**, **display_graphs_simulation**) and simulation results printed in the command line (**print_simulation_meta**, **print_simulation_main**, **print_simulation_invest**). If the performed simulation includes a sensitivity analysis, it is advisable to disable all these functions.
  
-* The lp file of the energy system analysis with oemof can be saved as well (**setting_lp_file*). When debugging, one should set **debug** to True and limit the analysed timesteps (**coding_process** or even less (ie. 3) timesteps).
+* The lp file of the energy system analysis with oemof can be saved as well (**setting_lp_file**). When debugging, one should set **debug** to True and limit the analysed timesteps (**coding_process** or even less (ie. 3) timesteps).
 
 * In general, the solver of oemof is set to cbc (**solver**). The solver output is not shown (**solver_verbose**). 
