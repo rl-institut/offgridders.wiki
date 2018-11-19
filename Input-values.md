@@ -4,7 +4,8 @@ There are numerous input values that have to be provided for the model. Most of 
 
 or as an interval (_sensitivity_bounds_), thus being subject of the sensitivity analysis:
 
-`sensitivity_bounds ={'variable_name':     {'min': min_value,  'max': max_value,     'step': steplenght}}`
+`sensitivity_bounds ={'variable_name':     
+    {'min': min_value,  'max': max_value,     'step': steplenght}}`
 
 # Cost Data
 
@@ -57,11 +58,11 @@ NOT INCLUDED IN INPUT DICTIONARY
 
 # Location
 NOT PART OF THE INPUT DICTIONARY
-location_name = 'Berlin'
-latitude = 50
-longitude = 10
-altitude = 34
-timezone = 'Etc/GMT-1'
+* location_name = 'Berlin'
+* latitude = 50
+* longitude = 10
+* altitude = 34
+* timezone = 'Etc/GMT-1'
 
 # PV System
 NOT PART OF THE INPUT DICTIONARY
@@ -73,4 +74,5 @@ NOT PART OF THE INPUT DICTIONARY
 
 # Point of Coupling
 
-        'efficiency_pcoupling':         0.98, # inverter inefficiency between highvoltage/mediumvoltage grid (maybe even split into feedin/feedfrom
+inverter inefficiency between highvoltage/mediumvoltage grid (maybe even split into feedin/feedfrom):
+        'efficiency_pcoupling':         0.98
