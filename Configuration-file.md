@@ -1,8 +1,13 @@
 The configuration file enables the user to adapt the simulation to ones need, as listed below. The input file should, however, not be overlooked, as it summarizes all simulation input data and especially enables a sensitivity analysis of a number of parameters. This file and the sensitivity parameters will be discussed in seperate Wiki entries each.
 
+# Coding mode
 * To simplify the simulation during coding (speeding up the calculations), **coding_process** can be set to True, shortening the analyzed time frame (_time_start_, _time_end_, _frequency_) and disabling white noise (not coded jet neither for irradiation nor for demand, set in input file with _white_noise_demand_, _white_noise_weather_). 
-    jjj
+
+`coding_process              = True`
+
 * Enabling / disabling supply shortage at the project site with **allow_shortage**, especially important when including noise. The maximal share of demand not supplied (shortage) and variable costs can be defined in input_values.py.
+
+'allow_shortage              = False'
 
 * Checking all operational modes (cases) to be analyzed in **simulated_cases**
 
@@ -19,10 +24,9 @@ The configuration file enables the user to adapt the simulation to ones need, as
 * In general, the solver of oemof is set to cbc (**solver**). The solver output is not shown (**solver_verbose**). 
 
 
-coding_process              = True  # Defines timeframe and noise (see below)
 
 # oemof simulation
-allow_shortage              = False  # Allow supply shortage, details given below
+  # Allow supply shortage, details given below
 setting_batch_capacity      = True
 
 # simulated cases:
