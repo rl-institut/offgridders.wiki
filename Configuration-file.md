@@ -2,6 +2,7 @@ The configuration file enables the user to adapt the simulation to ones need, as
 
 # Coding mode
 * To simplify the simulation during coding (speeding up the calculations), **coding_process** can be set to True, shortening the analyzed time frame (_time_start_, _time_end_, _frequency_) and disabling white noise (not coded jet neither for irradiation nor for demand, set in input file with _white_noise_demand_, _white_noise_weather_). 
+
         coding_process              = True
         if coding_process == True:
             evaluated_days          =  1 # not used to redifine time_start/end! manual!
@@ -16,10 +17,12 @@ The configuration file enables the user to adapt the simulation to ones need, as
 
         date_time_index = pd.date_range(start=time_start, end=time_end, freq=time_frequency)
 
-* Enabling / disabling supply shortage at the project site with **allow_shortage**, especially important when including noise. The maximal share of demand not supplied (shortage) and variable costs can be defined in input_values.py.
+* Enabling / disabling supply shortage at the project site with **allow_shortage**, especially important when including noise. The maximal share of demand not supplied (shortage) and variable costs can be defined in input_values.py
+
         allow_shortage              = False
 
 * Checking all operational modes (cases) to be analyzed in **simulated_cases**
+
         simulated_cases = {
             'mg_fixed': True, # dispatch with base oem capacities
             'buyoff': False,
