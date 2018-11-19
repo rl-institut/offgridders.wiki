@@ -1,13 +1,4 @@
-The configuration file enables the user to adapt the simulation to ones need, as listed below. The input file should, however, not be overlooked, as it summarizes all simulation input data and especially enables a sensitivity analysis of a number of parameters. This file and the sensitivity parameters will be discussed in seperate Wiki entries each.
-
-# Additional settings
-* Enabling / disabling supply shortage at the project site with **allow_shortage**, especially important when including noise. The maximal share of demand not supplied (shortage) and variable costs can be defined in input_values.py
-
-        allow_shortage              = False
-
-* If **setting_batch_capacity** is True, then the results of the OEM will be processed in regard to batch capacity sizes. The batch capacities for system components (PV, storage, genset) are defined with _round_to_batch_. The values are always round up to the next batch size (also meaning that an OEM result of 15 kW will be 15kW+batch capacity).
-
-        setting_batch_capacity      = True
+The configuration file enables the user to adapt the simulation to ones need, as listed below. The input file should, however, not be overlooked, as it summarizes all simulation input data and especially enables a sensitivity analysis of a number of parameters. This file and the sensitivity parameters will be discussed in separate Wiki entries each.
 
 # Simulated cases
 * Checking all operational modes (cases) to be analyzed in **simulated_cases**
@@ -23,7 +14,16 @@ The configuration file enables the user to adapt the simulation to ones need, as
             'mg_oem': False
         }
 
-# In- and output files
+## Additional settings
+* Enabling / disabling supply shortage at the project site with **allow_shortage**, especially important when including noise. The maximal share of demand not supplied (shortage) and variable costs can be defined in input_values.py
+
+        allow_shortage              = False
+
+* If **setting_batch_capacity** is True, then the results of the OEM will be processed in regard to batch capacity sizes. The batch capacities for system components (PV, storage, genset) are defined with _round_to_batch_. The values are always round up to the next batch size (also meaning that an OEM result of 15 kW will be 15kW+batch capacity).
+
+        setting_batch_capacity      = True
+
+## In- and output files
 
 Defining, whether or not input files are to be used for weather (not jet functional) and demand with **use_input_file_demand** and **use_input_file_weather**. If enabled, the file path should be specified with _input_file_demand_ and _input_file_weather_. In input_values.py unit and path of the data in the .csv file have to be specified (_unit_of_input_file_ Wh/kWh) to normalized the values in regards to the energy system, which performs calculations based on kWh.
 
@@ -40,7 +40,7 @@ If no input files are used for demand and weather, the calculated demand and irr
         output_folder='./simulation_results'
         output_file='results'
 
-# Display of results and graphs
+## Display of results and graphs
 
 During simulation, a number of graphs can be generated (**display_graphs_solar**, **display_graphs_demand**, **display_graphs_simulation**) and simulation results printed in the command line (**print_simulation_meta**, **print_simulation_main**, **print_simulation_invest**). If the performed simulation includes a sensitivity analysis, it is advisable to disable all these functions. The details of the simulated case can be displayed with **print_simulation_experiment**
 
@@ -53,7 +53,7 @@ During simulation, a number of graphs can be generated (**display_graphs_solar**
         print_simulation_invest     = False  
         print_simulation_experiment = False  
 
-# Oemof settings
+## Oemof settings
  
 * In general, the solver of oemof is set to cbc (**solver**). The solver output is not shown (**solver_verbose**). 
 
@@ -65,7 +65,7 @@ During simulation, a number of graphs can be generated (**display_graphs_solar**
         debug = True  
 
 
-# Coding mode
+## Coding mode
 * To simplify the simulation during coding (speeding up the calculations), **coding_process** can be set to True, shortening the analyzed time frame (_time_start_, _time_end_, _frequency_) and disabling white noise (not coded jet neither for irradiation nor for demand, set in input file with _white_noise_demand_, _white_noise_weather_). 
 
         coding_process              = True
