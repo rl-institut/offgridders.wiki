@@ -1,39 +1,132 @@
 Following input values are used for simulating Micro Grids in Zambia:
 
 * Demand profile: Profile provided by RLI (min, median, max)
+
 * Weather data: from [https://www.renewables.ninja/](https://www.renewables.ninja/), country profile of Zambia, land area weighted, MERRA-2
 
 ## Cost data
-        'price_fuel':                   1, 
-        'combustion_value_fuel':        9.41, 
-        'price_electricity_main_grid':  0.20,  
 
-        'cost_annuity_pv':              cost_data.loc['annuity', 'PV'], # incl o&M (scaled per kWp!!)
-        'cost_annuity_genset':          cost_data.loc['annuity', 'GenSet'], # incl o&M (scaled per kWh!!)
-        'cost_annuity_storage':         cost_data.loc['annuity', 'Storage'], # incl o&M (scaled per kW!!)
-        'cost_annuity_pcoupling':       cost_data.loc['annuity', 'PCoupling'],  # todo PC not implemented
-        'cost_var_pv':                  cost_data.loc['var_cost', 'PV'], # per unit
-        'cost_var_genset':              cost_data.loc['var_cost', 'GenSet'], # per unit
-        'cost_var_storage':             cost_data.loc['var_cost', 'PV'], # per unit
-        'cost_var_pcoupling':           cost_data.loc['var_cost', 'PCoupling'], # todo PC not implemented
+### General
 
+According to NREL, 2018, p. 22
+
+        'price_fuel':                   4.4  USD/gallon 
+        'combustion_value_fuel':        0.1  gallons/kWh
+
+The wacc is estimated with the discount factor mentioned in NREL, 2018, p. 22:
+
+        'wacc': 10 %
+
+### PV system
+
+According to Parameters.xlsx from Sarah:
+
+        'pv_lifetime':                  20, # not implemented
+
+According to NREL, 2018, p. 22:
+
+        CAPEX: 800-1200 USD/kWp (DC)
+        OPEC: 25 USD/kW/a
+        Var: 0.023 USD/kWh
+
+### Storage
+
+According to Parameters.xlsx from Sarah:
+
+        'storage_lifetime':             10, # not implemented
+
+Differs from NREL, 2018, p.22 with lifetime of 7 years and roundtrip efficiency of 80%.
+
+### Generators
+
+According to NREL, 2018, p. 22:
+
+        CAPEX: 400 USD/kW
+        OPEC: 25 USD/kW/a
+        Var: 0.023 USD/kWh
+
+According to Parameters.xlsx from Sarah:
+
+        'genset_lifetime':              10,
+
+Differing: NREL, 2018, p. 22 mentioned minimal loading of 30%.
+
+### Other NOT IMPLEMENTED Components
+
+According to NREL, 2018, p. 22
+
+Charge controller:
+
+        lifetime: 20 a
+        CAPEX:  200-400 USD/kW-DC
+
+Inverter:
+
+        lifetime: 10 a
+        CAPEX:  400-800 USD/kW-DC
+
+Auxiliary (wiring, breakers, protection) for solar and battery:
+
+        CAPEX:  200-400 USD/kW-DC
+
+Civil costs for solar and battery:
+
+        CAPEX:  200-400 USD/kW-DC
+
+O&M costs for solar and battery:
+
+        OPEX: 2% TOTAL CAPEX/a
+
+Distribution network:
+
+        OPEX: 2% of CAPEX/a
+        CAPEX: 200 USD/Household
+
+Soft costs:
+
+        Project: 1500 USD/kW
+        Labour: 3000 USD/a
+        Land lease: 800 USD/a
+
+    
 ## Technical parameters
+### PV system
 
-        'storage_Crate':                1/6, 
+
+
+### Storage
+According to Parameters.xlsx from Sarah:
+
+        'storage_Crate':                1, 
+        'storage_inflow_efficiency':    0.9, 
+        'storage_outflow_efficiency':   0.9,
+        'storage_capacity_min':         0.2, # from DOD=0.8
+
+Additional assumptions:
+        'storage_capacity_max':         1, 
         'storage_loss_timestep':        0,
-        'storage_inflow_efficiency':    0.8, 
-        'storage_outflow_efficiency':   1,
-        'storage_capacity_min':         0.2, 
-        'storage_capacity_max':         0.98,  
+
+### Genset 
+
         'genset_efficiency':            0.58, 
-        'genset_min_loading':           0.2, 
+        'genset_min_loading':           0, 
         'genset_max_loading':           1,  
-        'efficiency_pcoupling':         0.98,
 
+what do I do with rotating mass=40%?? 
 
-## Constraints
+currently no variable efficiency of min = 30%, max =35%
+
+## Not used parameters
+
+        'price_electricity_main_grid':    0.20,
+        'pcoupling_efficiency':            0.58,   
+
+### Constraints
 
         'max_share_unsupplied_load':    0, 
         'costs_var_unsupplied_load':    10,
         'min_res_share':                0, 
         'distance_to_grid':             10 
+
+Sources:
+* NREL, 2018: [Tariff considerations for micro-grids in Sub-Saharan Africa](https://www.nrel.gov/docs/fy18osti/69044.pdf)
