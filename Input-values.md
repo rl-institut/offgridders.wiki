@@ -1,11 +1,10 @@
 There are numerous input values that have to be provided for the model. Most of those can be defined either as a constant value (_sensitivity_constants_)
 
-`sensitivity_constants = {'variable_name':  constant value}`
+        sensitivity_constants = {'variable_name':  constant value}
 
 or as an interval (_sensitivity_bounds_), thus being subject of the sensitivity analysis:
-
-`sensitivity_bounds ={'variable_name':     
-    {'min': min_value,  'max': max_value,     'step': steplenght}}`
+        sensitivity_bounds = {'variable_name':     
+            {'min': min_value,  'max': max_value,     'step': steplenght}}
 
 # Cost Data
 
@@ -56,23 +55,37 @@ NOT INCLUDED IN INPUT DICTIONARY
         'efficiency_generator':         0.58, #  factor
 
 
-# Location
-NOT PART OF THE INPUT DICTIONARY
-* location_name = 'Berlin'
-* latitude = 50
-* longitude = 10
-* altitude = 34
-* timezone = 'Etc/GMT-1'
-
 # PV System
-NOT PART OF THE INPUT DICTIONARY
-* pv_composite_name = 'basic'
-* surface_azimuth = 180
-* tilt = 0
-* module_name = 'Canadian_Solar_CS5P_220M___2009_'
-* inverter_name = 'ABB__MICRO_0_25_I_OUTD_US_208_208V__CEC_2014_'
 
-# Point of Coupling
+The PV system generation per kWp be based on a calculation with pvlib or can be provided by input parameters. The definition is not part of the dictionary list of simulation parameters.
+
+## Pure calculation
+The pv system generation per kWp can be calculated based on Location
+
+        location_name = 'Berlin'
+        latitude = 50
+        longitude = 10
+        altitude = 34
+        timezone = 'Etc/GMT-1'
+
+and PV and inverter specifications. The specific module and inverter used can be chosen from the SANDIA list and already includes all technical parameters. 
+
+        pv_composite_name = 'basic'
+        surface_azimuth = 180
+        tilt = 0
+        module_name = 'Canadian_Solar_CS5P_220M___2009_'
+        inverter_name = 'ABB__MICRO_0_25_I_OUTD_US_208_208V__CEC_2014_'
+
+## Using input data (NOT IMPLEMENTED)
+
+Alternatively, PV irradiation data, temperature coefficient and panel efficiency can be loaded.
+
+        weatherfile = 'weather.csv' # including...???
+        pv_efficiency = 0.16
+        pv_temperature_coefficient = -0.04
+
+# Point of Coupling (NOT IMPLEMENTED)
 
 inverter inefficiency between highvoltage/mediumvoltage grid (maybe even split into feedin/feedfrom):
+
         'efficiency_pcoupling':         0.98
