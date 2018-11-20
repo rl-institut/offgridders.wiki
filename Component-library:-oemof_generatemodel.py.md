@@ -2,97 +2,38 @@ To ease the definition of the models cases, a library of the utilized buses and 
 
 # Buses
 
-* **bus_basic (micro_grid_system)**: Creates basic fuel bus "bus_fuel" for the generator and the micro grids electricity bus "bus_electricity_mg".
+* **bus_basic**(_micro_grid_system_): Creates basic fuel bus "bus_fuel" for the generator and the micro grids electricity bus "bus_electricity_mg".
 
-* **bus_el_ng(micro_grid_system)**: Creates electricity bus of national grid "bus_electricity_ng".
+* **bus_el_ng**(_micro_grid_system_): Creates electricity bus of national grid "bus_electricity_ng".
 
 # Sources
 
-* **fuel_oem(micro_grid_system, bus_fuel, experiment, total_demand)**: Creates fuel source "source_fuel" for OEM, including variable costs (based on fuel price and combustion value) and renewable share. ATTENTION: May this lead to infeasible OEM, if generator has minimal load share?
+* **fuel_oem**(_micro_grid_system, bus_fuel, experiment, total_demand_): Creates fuel source "source_fuel" for OEM, including variable costs (based on fuel price and combustion value) and renewable share. ATTENTION: May this lead to infeasible OEM, if generator has minimal load share?
 
-* **fuel_fix(micro_grid_system, bus_fuel, experiment)**: Creates fuel source "source_fuel" for fix capacity scenarios, ALWAYS without boundary condition of renewable share, as this can create infeasible scenarios.
+* **fuel_fix**(_micro_grid_system, bus_fuel, experiment_): Creates fuel source "source_fuel" for fix capacity scenarios, ALWAYS without boundary condition of renewable share, as this can create infeasible scenarios.
 
 * **shortage(micro_grid_system, bus_electricity_mg, sum_demand_profile, experiment)**: Creates source for shortages "source_shortage" including boundary conditions  for maximal unserved demand and the variable costs of unserved demand.
 
-* **maingrid(micro_grid_system, bus_electricity_ng, price_electricity_main_grid, experiment)**: Creates main grid electricity source "source_maingrid" with variable_costs (electricity price).
+* **maingrid**(_micro_grid_system, bus_electricity_ng, price_electricity_main_grid, experiment_): Creates main grid electricity source "source_maingrid" with variable_costs (electricity price).
 
 # Components
 
-* **pv_fix(micro_grid_system, bus_electricity_mg, pv_generation_per_kWp, capacity_pv, experiment)**: Creates PV generation source "source_pv" with fix capacity, using the PV generation profile per kWp (scaled by capacity) with variable costs.
+* **pv_fix**(_micro_grid_system, bus_electricity_mg, pv_generation_per_kWp, capacity_pv, experiment_): Creates PV generation source "source_pv" with fix capacity, using the PV generation profile per kWp (scaled by capacity) with variable costs.
 
-* **pv_oem(micro_grid_system, bus_electricity_mg, pv_generation_per_kWp, experiment)**: Creates PV generation source "source_pv" with for OEM, using the normed PV generation profile per kWp, investment costs and variable costs.
+* **pv_oem**(_micro_grid_system, bus_electricity_mg, pv_generation_per_kWp, experiment_): Creates PV generation source "source_pv" with for OEM, using the normed PV generation profile per kWp, investment costs and variable costs.
  
-* **genset_fix(micro_grid_system, bus_fuel, bus_electricity_mg, capacity_fuel_gen, experiment)**:
-        transformer_fuel_generator = solph.Transformer(label="transformer_fuel_generator",
-                                                       inputs   ={bus_fuel: solph.Flow()},
-                                                       outputs  ={bus_electricity_mg: solph.Flow(
-                                                           min              = experiment['genset_min_loading'],
-                                                           max              = experiment['genset_max_loading'],
-                                                           nonconvex        = solph.NonConvex(),
-                                                           nominal_value    = capacity_fuel_gen,
-                                                           variable_costs   = experiment['cost_var_genset'])},
-                                                       conversion_factors={
-                                                           bus_electricity_mg: experiment['genset_efficiency']})  # is efficiency of the generator?? Then this should later on be included as a function of the load factor
+* **genset_fix**(_micro_grid_system, bus_fuel, bus_electricity_mg, capacity_fuel_gen, experiment_): Generates fossil-fueled genset "transformer_fuel_generator" with nonconvex flow (min and max loading), generator efficiency, fixed capacity and variable costs.
 
-        micro_grid_system.add(transformer_fuel_generator)
-        return micro_grid_system, bus_fuel, bus_electricity_mg
+* **genset_oem**(_micro_grid_system, bus_fuel, bus_electricity_mg, experiment_):  Generates fossil-fueled genset "transformer_fuel_generator" for OEM with generator efficiency, investment and variable costs.
 
-* **genset_oem(micro_grid_system, bus_fuel, bus_electricity_mg, experiment)**:
-        transformer_fuel_generator = solph.Transformer(label="transformer_fuel_generator",
-                                                       inputs={bus_fuel: solph.Flow()},
-                                                       outputs={bus_electricity_mg: solph.Flow(
-                                                           investment=solph.Investment(
-                                                               ep_costs=experiment['cost_annuity_genset']),
-                                                           variable_costs=experiment['cost_var_genset'])},
-                                                       conversion_factors={bus_electricity_mg: experiment['genset_efficiency']})
-        micro_grid_system.add(transformer_fuel_generator)
-        return micro_grid_system, bus_fuel, bus_electricity_mg
+* **pointofcoupling_feedin_fix**(_micro_grid_system, bus_electricity_mg, bus_electricity_ng, capacity_pointofcoupling, experiment_): Creates point of coupling "pointofcoupling_feedin" with fixed capacity, convesion factor and variable costs for the feed into the national grid.
 
-* **pointofcoupling_feedin_fix(micro_grid_system, bus_electricity_mg, bus_electricity_ng, capacity_pointofcoupling, experiment)**:
-        pointofcoupling = solph.Transformer(label="transformer_fuel_generator",
-                                                       inputs={bus_electricity_mg: solph.Flow()},
-                                                       outputs={bus_electricity_ng: solph.Flow(
-                                                           nominal_value=capacity_pointofcoupling,
-                                                           variable_costs=experiment['cost_var_pcoupling'])},
-                                                       conversion_factors={
-                                                           bus_electricity_mg: experiment['efficiency_pcoupling']})  # is efficiency of the generator?? Then this should later on be included as a function of the load factor
 
-        micro_grid_system.add(pointofcoupling)
-        return micro_grid_system, bus_electricity_mg, bus_electricity_ng
+* **pointofcoupling_feedin_oem**(_micro_grid_system, bus_electricity_mg, bus_electricity_ng, experiment_): Creates point of coupling "pointofcoupling_feedin" for OEM, convesion factor, investment and variable costs for the feed into the national grid.
 
-* **pointofcoupling_feedin(micro_grid_system, bus_electricity_mg, bus_electricity_ng, experiment)**:
-        pointofcoupling = solph.Transformer(label="transformer_fuel_generator",
-                                                       inputs={bus_electricity_mg: solph.Flow()},
-                                                       outputs={bus_electricity_ng: solph.Flow(
-                                                           investment=solph.Investment(
-                                                               ep_costs=experiment['cost_annuity_pcoupling']),
-                                                           variable_costs=experiment['cost_var_pcoupling'])},
-                                                       conversion_factors={bus_electricity_mg: experiment['efficiency_pcoupling']})
-        micro_grid_system.add(pointofcoupling)
-        return micro_grid_system, bus_electricity_mg, bus_electricity_ng
+* **pointofcoupling_tomg_fix**(_micro_grid_system, bus_electricity_mg, bus_electricity_ng, cap_pointofcoupling, experiment_): Creates point of coupling "pointofcoupling_feedin" with fixed capacity, convesion factor and variable costs for the consumption from the national grid.
 
-* **pointofcoupling_tomg_fix(micro_grid_system, bus_electricity_mg, bus_electricity_ng, cap_pointofcoupling, experiment)**:
-        pointofcoupling = solph.Transformer(label="transformer_fuel_generator",
-                                                       inputs={bus_electricity_ng: solph.Flow()},
-                                                       outputs={bus_electricity_mg: solph.Flow(
-                                                           nominal_value=cap_pointofcoupling,
-                                                           variable_costs=experiment['cost_var_pcoupling'])},
-                                                       conversion_factors={
-                                                           bus_electricity_mg: experiment['efficiency_pcoupling']})  # is efficiency of the generator?? Then this should later on be included as a function of the load factor
-
-        micro_grid_system.add(pointofcoupling)
-        return micro_grid_system, bus_electricity_mg, bus_electricity_ng
-
-* **pointofcoupling_tomg(micro_grid_system, bus_electricity_mg, bus_electricity_ng, experiment)**:
-        pointofcoupling = solph.Transformer(label="transformer_fuel_generator",
-                                                       inputs={bus_electricity_ng: solph.Flow()},
-                                                       outputs={bus_electricity_mg: solph.Flow(
-                                                           investment=solph.Investment(
-                                                               ep_costs=experiment['cost_annuity_pcoupling']),
-                                                           variable_costs=experiment['cost_var_pcoupling'])},
-                                                       conversion_factors={bus_electricity_mg: experiment['efficiency_pcoupling']})
-        micro_grid_system.add(pointofcoupling)
-        return micro_grid_system, bus_electricity_mg, bus_electricity_ng
+* **pointofcoupling_tomg_oem**(_micro_grid_system, bus_electricity_mg, bus_electricity_ng, experiment_): Creates point of coupling "pointofcoupling_feedin" for OEM, convesion factor, investment and variable costs for the consumption from the national grid.
 
 * **storage_fix(micro_grid_system, bus_electricity_mg, capacity_storage, experiment)**:
         generic_storage = solph.components.GenericStorage(
