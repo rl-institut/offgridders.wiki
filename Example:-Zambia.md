@@ -11,7 +11,7 @@ Following input values are used for simulating Micro Grids in Zambia:
 According to NREL, 2018, p. 22
 
         'price_fuel':                   4.4  USD/gallon 
-        'combustion_value_fuel':        0.1  gallons/kWh
+        'combustion_value_fuel':        10  kWh/gallon
 
 The wacc is estimated with the discount factor mentioned in NREL, 2018, p. 22:
 
