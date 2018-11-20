@@ -42,9 +42,14 @@ If no input files are used for demand and weather, the calculated demand and irr
 
 ## Display of results and graphs
 
+Oemof can generate and save .lp files and files with the simulation results. These can be saved to the output folder, **setting_save_lp_file**, **setting_save_oemofresults** if are set to True:
+
+        setting_save_lp_file        = False 
+        setting_save_oemofresults   = True
+
 During simulation, a number of graphs can be generated (**display_graphs_solar**, **display_graphs_demand**, **display_graphs_simulation**) and simulation results printed in the command line (**print_simulation_meta**, **print_simulation_main**, **print_simulation_invest**). If the performed simulation includes a sensitivity analysis, it is advisable to disable all these functions. The details of the simulated case can be displayed with **print_simulation_experiment**
 
-        setting_lp_file             = True  
+
         display_graphs_solar        = False
         display_graphs_demand       = False
         display_graphs_simulation   = True
