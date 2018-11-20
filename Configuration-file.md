@@ -42,7 +42,7 @@ If no input files are used for demand and weather, the calculated demand and irr
 
 ## Display of results and graphs
 
-Oemof can generate and save .lp files and files with the simulation results. These can be saved to the output folder, **setting_save_lp_file**, **setting_save_oemofresults** if are set to True:
+Oemof can generate and save .lp files and .oemof files with the simulation results. These can be saved to the output folder, **setting_save_lp_file**, **setting_save_oemofresults** if are set to True:
 
         setting_save_lp_file        = False 
         setting_save_oemofresults   = True
