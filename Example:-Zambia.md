@@ -28,8 +28,6 @@ According to Parameters.xlsx from Sarah:
 According to NREL, 2018, p. 22:
 
         CAPEX: 800-1200 USD/kWp (DC)
-        OPEC: 25 USD/kW/a
-        Var: 0.023 USD/kWh
 
 ### Storage
 
