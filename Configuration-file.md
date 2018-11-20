@@ -19,7 +19,7 @@ The configuration file enables the user to adapt the simulation to ones need, as
 
         allow_shortage              = False
 
-* If **setting_batch_capacity** is True, then the results of the OEM will be processed in regard to batch capacity sizes. The batch capacities for system components (PV, storage, genset) are defined with _round_to_batch_. The values are always round up to the next batch size (also meaning that an OEM result of 15 kW will be 15kW+batch capacity).
+* If **setting_batch_capacity** is True, then the results of the OEM will be processed in regard to batch capacity sizes. The batch capacities for system components (PV, storage, genset) are defined with _round_to_batch_. The values are always round up to the next batch size (also meaning that an OEM result of 15 kW will be 15kW+batch capacity). If batch capacities are not activated, the dispatch optimization of a micro grid using the OEM capacities can sometimes fail.
 
         setting_batch_capacity      = True
 
