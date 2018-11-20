@@ -35,67 +35,14 @@ To ease the definition of the models cases, a library of the utilized buses and 
 
 * **pointofcoupling_tomg_oem**(_micro_grid_system, bus_electricity_mg, bus_electricity_ng, experiment_): Creates point of coupling "pointofcoupling_feedin" for OEM, convesion factor, investment and variable costs for the consumption from the national grid.
 
-* **storage_fix(micro_grid_system, bus_electricity_mg, capacity_storage, experiment)**:
-        generic_storage = solph.components.GenericStorage(
-            label                       = 'generic_storage',
-            nominal_capacity            = capacity_storage,
-            inputs={bus_electricity_mg: solph.Flow(
-                nominal_value= capacity_storage*experiment['storage_Crate'],
-                variable_costs=experiment['cost_var_storage']
-                )},  # maximum charge possible in one timestep
-            outputs={bus_electricity_mg: solph.Flow(
-                nominal_value= capacity_storage*experiment['storage_Crate'],
-                variable_costs=experiment['cost_var_storage']
-                )},  # maximum discharge possible in one timestep
-            capacity_loss               = experiment['storage_loss_timestep'],  # from timestep to timestep
-            capacity_min                = experiment['storage_capacity_min'],
-            capacity_max                = experiment['storage_capacity_max'],
-            initial_capacity            = experiment['storage_initial_soc'],  # in terms of SOC? # todo check this point
-            inflow_conversion_factor    = experiment['storage_inflow_efficiency'],  # storing efficiency
-            outflow_conversion_factor   = experiment['storage_outflow_efficiency'])  # efficiency of discharge
-        micro_grid_system.add(generic_storage)
-        return micro_grid_system, bus_electricity_mg
+* **storage_fix**(_micro_grid_system, bus_electricity_mg, capacity_storage, experiment_): Create storage unit "generic_storage" with fixed capacity, variable costs, maximal charge and discharge per timestep,  capacity loss per timestep, charge and discharge efficiency, SOC boundaries (and initial SOC, possibly not needed).
 
-* **storage_oem(micro_grid_system, bus_electricity_mg, experiment)**:
-        generic_storage = solph.components.GenericStorage(
-            label='generic_storage',
-            investment=solph.Investment(ep_costs=experiment['cost_annuity_storage']),
-            inputs                          = {bus_electricity_mg: solph.Flow()},
-            outputs                         = {bus_electricity_mg: solph.Flow(
-                variable_costs=experiment['cost_var_storage'])},
-            capacity_loss                   = experiment['storage_loss_timestep'],  # from timestep to timestep
-            capacity_min                    = experiment['storage_capacity_min'],
-            capacity_max                    = experiment['storage_capacity_max'],
-            inflow_conversion_factor        = experiment['storage_inflow_efficiency'],  # storing efficiency
-            outflow_conversion_factor       = experiment['storage_outflow_efficiency'],  # efficiency of discharge
-            invest_relation_input_capacity  = experiment['storage_Crate'],  # storage can be charged with invest_relation_output_capacity*capacity in one timeperiod
-            invest_relation_output_capacity = experiment['storage_Crate'] # storage can be emptied with invest_relation_output_capacity*capacity in one timeperiod
-        )
-        micro_grid_system.add(generic_storage)
-        return micro_grid_system, bus_electricity_mg
+* **storage_oem**(_micro_grid_system, bus_electricity_mg, experiment_): Create storage unit "generic_storage" for OEM with investment, variable costs, maximal charge and discharge per timestep,  capacity loss per timestep, charge and discharge efficiency, SOC boundaries (and initial SOC, possibly not needed).
 
 # Sinks
 
-* **excess(micro_grid_system, bus_electricity_mg)**:
-        # create and add excess electricity sink to micro_grid_system - variable
-        sink_excess = solph.Sink(label="sink_excess",
-                                 inputs={bus_electricity_mg: solph.Flow()})
-        micro_grid_system.add(sink_excess)
-        return micro_grid_system, bus_electricity_mg
+* **excess**(_micro_grid_system, bus_electricity_mg_): Creates sink for excess electricity "sink_excess", eg. if PV panels generate too much electricity.
 
-* **demand(micro_grid_system, bus_electricity_mg, demand_profile)**:
-        # create and add demand sink to micro_grid_system - fixed
-        sink_demand = solph.Sink(label="sink_demand",
-                                 inputs={bus_electricity_mg: solph.Flow(
-                                     actual_value=demand_profile,
-                                     nominal_value=1,
-                                     fixed=True)})
-        micro_grid_system.add(sink_demand)
-        return micro_grid_system, bus_electricity_mg
+* **demand**(_micro_grid_system, bus_electricity_mg, demand_profile_): Creates demand sink "sink_demand" with fixed flow.
 
-* **feedin(micro_grid_system, bus_electricity_ng)**:
-        # create and add demand sink to micro_grid_system - fixed
-        sink_feedin_ng = solph.Sink(label="sink_demand",
-                                 inputs={bus_electricity_ng: solph.Flow()})
-        micro_grid_system.add(sink_feedin_ng)
-        return micro_grid_system, bus_electricity_ng
+* **feedin**(_micro_grid_system, bus_electricity_ng_): Creates sink "sink_feedin" for electricity fed into the national grid. CURRENTLY WITHOUT FEEDIN TARIFF
