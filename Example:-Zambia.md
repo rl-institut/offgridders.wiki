@@ -13,9 +13,11 @@ According to NREL, 2018, p. 22
         'price_fuel':                   4.4  USD/gallon 
         'combustion_value_fuel':        10  kWh/gallon
 
-The wacc is estimated with the discount factor mentioned in NREL, 2018, p. 22:
+Wacc according to Parameter.xlsx from Sarah:
 
-        'wacc': 10 %
+        'wacc': 12 %
+
+Differing to discount factor of 10% mentioned in NREL, 2018, p. 22.
 
 ### PV system
 
@@ -51,7 +53,7 @@ According to Parameters.xlsx from Sarah:
 
 Differing: NREL, 2018, p. 22 mentioned minimal loading of 30%.
 
-### Other NOT IMPLEMENTED Components
+### Other NOT IMPLEMENTED Components (NREL)
 
 According to NREL, 2018, p. 22
 
@@ -88,7 +90,13 @@ Soft costs:
         Labour: 3000 USD/a
         Land lease: 800 USD/a
 
-    
+### Other NOT IMPLEMENTED Components (Sarah)
+
+Soft costs:
+
+        Project lifetime: 20 a
+        Lifetime distribution grid: 40 a
+
 ## Technical parameters
 ### PV system
 
