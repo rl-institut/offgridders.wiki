@@ -68,9 +68,9 @@ In general, the solver of oemof is set to cbc (**solver**). The solver output (*
 
 To increase computation speed (especially for nonconvex flows in the dispatch OEM), an additional solver option **cmdline_option** is added  with value _cmdline_option_value_. It influences, when the solver accepts the found solution as optimal. Possible options:
 
-    * ratioGap: ?
-    * allowedGap: ? 
-    * mipgap: ? 
+* ratioGap: ?
+* allowedGap: ? 
+* mipgap: ? 
 
         cmdline_option       = 'ratioGap' 
         cmdline_option_value = 0.01
