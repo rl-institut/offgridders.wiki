@@ -81,7 +81,7 @@ The lp file of the energy system analysis with oemof can be saved as well (**set
 
 
 ## Coding mode
-* To simplify the simulation during coding (speeding up the calculations), **coding_process** can be set to True, shortening the analyzed time frame (_time_start_, _time_end_, _frequency_) and disabling white noise (not coded jet neither for irradiation nor for demand, set in input file with _white_noise_demand_, _white_noise_weather_). 
+* To simplify the simulation during coding (speeding up the calculations), **coding_process** can be set to True, shortening the analyzed time frame (_time_start_, _time_end_, _frequency_) and disabling white noise (not coded jet neither for irradiation nor for demand, set in input file with _white_noise_demand_, _white_noise_weather_). The results (NPV, LCOE, Annuity, fuel consumption) are scaled to **represent the real (annual) values** and are **not** the costs / consumption for the evaluated time period alone (see oemof_general.py)!
 
         coding_process              = True
         if coding_process == True:
