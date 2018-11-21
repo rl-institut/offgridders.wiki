@@ -61,12 +61,13 @@ During simulation, a number of graphs can be generated (**display_graphs_solar**
 
 ## Oemof settings
  
-* In general, the solver of oemof is set to cbc (**solver**). The solver output (**solver_verbose**) is not shown if False. 
+In general, the solver of oemof is set to cbc (**solver**). The solver output (**solver_verbose**) is not shown if False. 
 
         solver = 'cbc'
         solver_verbose = False  
 
 To increase computation speed (especially for nonconvex flows in the dispatch OEM), an additional solver option **cmdline_option** is added  with value _cmdline_option_value_. It influences, when the solver accepts the found solution as optimal. Possible options:
+
     * ratioGap: ?
     * allowedGap: ? 
     * mipgap: ? 
@@ -74,7 +75,7 @@ To increase computation speed (especially for nonconvex flows in the dispatch OE
         cmdline_option       = 'ratioGap' 
         cmdline_option_value = 0.01
 
-* The lp file of the energy system analysis with oemof can be saved as well (**setting_lp_file**). When debugging, one should set **debug** to True and limit the analysed timesteps (**coding_process** or even less (ie. 3) timesteps).
+The lp file of the energy system analysis with oemof can be saved as well (**setting_lp_file**). When debugging, one should set **debug** to True and limit the analysed timesteps (**coding_process** or even less (ie. 3) timesteps).
 
         debug = True  
 
