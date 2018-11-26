@@ -7,34 +7,31 @@ or as an interval (_sensitivity_bounds_), thus being subject of the sensitivity 
         sensitivity_bounds = {'variable_name':     
             {'min': min_value,  'max': max_value,     'step': steplenght}}
 
-# Cost Data
 
-NOT INCLUDED IN INPUT DICTIONARY
-* wacc = 0.05
-* Cost data for PV, GenSet, Storage, PCoupling in terms of lifetime, CAPEX, annual OPEX, variable OPEX (variable costs).
+# Costs and prices
+
+While prices and related factors can be defined directly
+
+        'price_fuel':                   10    # /unit
+        'combustion_value_fuel':        9.41  # kWh/unit
+        'price_electricity_main_grid':  0.20  # /unit (NOT IMPLEMENTED)
+        'wacc':                         0.12  # factor
 
 
-        'cost_annuity_pv':              cost_data.loc['annuity', 'PV'], # incl o&M (scaled per kWp!!)
-        'cost_annuity_genset':          cost_data.loc['annuity', 'GenSet'], # incl o&M (scaled per kWh!!)
-        'cost_annuity_storage':         cost_data.loc['annuity', 'Storage'], # incl o&M (scaled per kW!!)
-        'cost_annuity_pcoupling':       cost_data.loc['annuity', 'PCoupling'],  # todo PC not implemented
-        'cost_var_pv':                  cost_data.loc['opex_var', 'PV'], # per unit # todo not implemented
-        'cost_var_genset':              cost_data.loc['opex_var', 'GenSet'], # per unit # todo not implemented
-        'cost_var_storage':             cost_data.loc['opex_var', 'PV'], # per unit # todo not implemented
-        'cost_var_pcoupling':           cost_data.loc['opex_var', 'PCoupling'], # todo PC not implemented
+    'price_electricity_main_grid':	    0.20,	#	/unit
+    #'price_fuel':	                    4.4,	#	/unit
+    'project_cost_fix':	                0,	#	not	implemented
+    'project_cost_opex':	            0,	#	not	implemented
+    'project_life':	                    20,
 
-# Other prices
-
-        'price_fuel':                   10, # /unit
-        'combustion_value_fuel':        9.41, # kWh/unit
-        'price_electricity_main_grid':  0.20,  # todo not implemented
+Component costs are defined using above _wacc_ (used as discounting factor) as well as the investment costs (first time price of component per unit), the fixed annual operational costs (eg. operation and maintenance), the variable costs per kWh (eg. wear) and the components lifetime. While not explicitly implemented, one could try to put a economic value to the kWh-throughput of batteries to mirror their wear better than with the simplification of a constant lifetime.
 
 # Constraints
 
-        'max_share_unsupplied_load':    0, #  factor
-        'costs_var_unsupplied_load':    10, # /kWh
-        'min_res_share':                0, # todo not implemented res share
-        'distance_to_grid':             10 # todo not implemented distance_to_grid
+        'max_share_unsupplied_load':    0   # factor
+        'costs_var_unsupplied_load':    10  # /kWh
+        'min_res_share':                0   # factor
+        'distance_to_grid':             10  # (NOT IMPLEMENTED) 
 
 # Blackouts
 
@@ -43,22 +40,37 @@ NOT INCLUDED IN INPUT DICTIONARY
 
 # Storage
 
-        'storage_Crate':                1/6, # factor (possible charge/discharge ratio to total capacity)
-        'storage_loss_timestep':        0, # factor
-        'storage_inflow_efficiency':    1, # factor
-        'storage_capacity_min':         0.2,  # factor 1-DOD
-        'storage_capacity_max':         0.98,  # factor
-        'storage_outflow_efficiency':   0.8, #  factor
-        'storage_initial_soc':          0.5, # factor
+        'storage_capacity_max':	            1 	  # factor
+        'storage_capacity_min':	            0.2   # factor (1-DOD)
+        'storage_cost_investment':	    800   # /unit
+        'storage_cost_opex':	            0     # /unit/a
+        'storage_cost_var':	            0     # /kWh
+        'storage_Crate':	            1 	  # factor	
+        'storage_inflow_efficiency':	    0.9   # factor
+        'storage_initial_soc':	            None  # None or factor	
+        'storage_lifetime':	            6     # a
+        'storage_loss_timestep':	    0     # factor
+        'storage_outflow_efficiency':	    0.9   # factor
 
 # Fossil-fueled generator
 
-        'efficiency_generator':         0.58, #  factor
-
+    'genset_cost_investment':	        800    # /unit
+    'genset_cost_opex':	                25     # /unit/a
+    'genset_cost_var':	                0.023  # /kWh
+    'genset_efficiency':	        0.33   # factor
+    'genset_lifetime':	                10     # a 
+    'genset_max_loading':	        1      # factor 
+    'genset_min_loading':	        0      # factor-
 
 # PV System
 
+    'pv_cost_investment':	            950  # \unit
+    'pv_cost_opex':	                    0    # \unit\a
+    'pv_cost_var':	                    0    # \kWh
+    'pv_lifetime':	                    20   # a
+
 The PV system generation per kWp be based on a calculation with pvlib or can be provided by input parameters. The definition is not part of the dictionary list of simulation parameters.
+
 
 ## Pure calculation
 The pv system generation per kWp can be calculated based on Location
@@ -87,6 +99,8 @@ Alternatively, PV irradiation data, temperature coefficient and panel efficiency
 
 # Point of Coupling (NOT IMPLEMENTED)
 
-inverter inefficiency between highvoltage/mediumvoltage grid (maybe even split into feedin/feedfrom):
-
-        'efficiency_pcoupling':         0.98
+    'pcoupling_cost_investment':	    1500 # \unit
+    'pcoupling_cost_opex':	            0    # \unit\a
+    'pcoupling_cost_var':	            0    # \kWh
+    'pcoupling_efficiency':	            0.98 # factor
+    'pcoupling_lifetime':	            20   # a
