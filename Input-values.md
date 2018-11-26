@@ -27,9 +27,19 @@ Additional costs:
         
 # Constraints
 
+If the simulation settings [simulation settings](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file) allow demand shortage
+
         'max_share_unsupplied_load':    0   # factor
         'costs_var_unsupplied_load':    10  # /kWh
+
+define the boundaries of the shortage an enumerate the shortage.
+
+The minimal renewable factor can currently only be defined for off-grid micro grids: The boundary is only included in the fuel source, while electricity consumed from the main grid would also have to be counted as non-renewable energy (at least partly).
+
         'min_res_share':                0   # factor
+
+The distance to the main grid is not jet implemented, but will influence the break-even grid distance by influencing the main grid interconnection investment. 
+
         'distance_to_grid':             10  # (NOT IMPLEMENTED) 
 
 # Blackouts
