@@ -16,6 +16,7 @@ While prices and related factors can be defined directly
         'combustion_value_fuel':        9.41  # kWh/unit
         'price_electricity_main_grid':  0.20  # /unit (NOT IMPLEMENTED)
         'wacc':                         0.12  # factor
+        'project_life':        20 # a
 
 Component costs are defined using above _wacc_ (used as discounting factor) as well as the investment costs (first time price of component per unit), the fixed annual operational costs (eg. operation and maintenance), the variable costs per kWh (eg. wear) and the components lifetime. While not explicitly implemented, one could try to put a economic value to the kWh-throughput of batteries to mirror their wear better than with the simplification of a constant lifetime. 
 
@@ -23,9 +24,7 @@ Additional costs:
 
         'project_cost_fix':    0  #
         'project_cost_opex':   0  # \a
-        'project_life':        20 # a
-
-
+        
 # Constraints
 
         'max_share_unsupplied_load':    0   # factor
