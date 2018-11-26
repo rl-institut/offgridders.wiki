@@ -40,11 +40,11 @@ Lists all input data in two dictionaries: sensitivity_bounds (interval) and sens
 
 The multitude of oemof simulations is sped up by defining specific libraries.
 
-##oemof_generatemodel.py
+## oemof_generatemodel.py
 
 Defines all oemof buses and components.
 
-##oemof_general.py
+## oemof_general.py
 
 Defines actions with the buses (adding, simulating the model)
 
@@ -58,7 +58,7 @@ Utilizes above functions to build case-specific oemof-models.
 
 For fetching data from renewablesninjas
 
-##national_grid.py
+## national_grid.py
 
 For blackouts and grid availability
 
