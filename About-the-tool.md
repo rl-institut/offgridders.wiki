@@ -6,7 +6,7 @@ The micro grid simulator is a python3 tool utilizing the Open Energy Modelling F
 
 * Each input parameter can be set as a **sensitivity parameter**. Multiple demand profiles are possible. 
 
-* A set of [configurations](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file) can specify the simulation
+* A set of [configurations](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file) can specify the simulation settings (in-/outputs, oemof settings)
 
 * Additional cases (eg. additional components, main grid interconnection) can be defined utilizing the [internal oemof component library](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Component-library:-oemof_generatemodel.py).
 
