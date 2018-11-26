@@ -98,3 +98,5 @@ The results (NPV, LCOE, Annuity, fuel consumption) are scaled to **represent the
             time_frequency          = 'H'
 
         date_time_index = pd.date_range(start=time_start, end=time_end, freq=time_frequency)
+
+Currently, the tool can ONLY evaluate hourly timesteps.
