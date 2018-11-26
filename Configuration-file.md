@@ -1,5 +1,18 @@
 The configuration file enables the user to adapt the simulation to ones need, as listed below. The input file should, however, not be overlooked, as it summarizes all simulation input data and especially enables a sensitivity analysis of a number of parameters. This file and the sensitivity parameters will be discussed in separate Wiki entries each.
 
+# Coding mode
+* To simplify the simulation during coding (speeding up the calculations), **coding_process** can be set to True, shortening the analyzed time frame (_time_start_, _time_end_, _frequency_) and disabling white noise (not coded jet neither for irradiation nor for demand, set in input file with _white_noise_demand_, _white_noise_weather_). 
+
+        coding_process              = True
+
+# Restoring results
+
+It is possible to continue a sensitivity analysis where it was interrupted by checking
+
+        restore_oemof_if_existant   = True
+
+Otherwise, all previous results will be deleted and should be manually moved to another folder, if they should be stored long-term!
+
 # Simulated cases
 * Checking all operational modes (cases) to be analyzed in **simulated_cases**. A base case OEM to determine necessary capacities is always performed.
 
@@ -56,7 +69,7 @@ During simulation, a number of graphs can be generated (**display_graphs_solar**
         print_simulation_invest     = False  
         print_simulation_experiment = False  
 
-## Oemof settings
+# Oemof settings
  
 In general, the solver of oemof is set to cbc (**solver**). The solver output (**solver_verbose**) is not shown if False. 
 
@@ -77,31 +90,23 @@ The lp file of the energy system analysis with oemof can be saved as well (**set
         debug = True  
 
 
-## Coding mode
-* To simplify the simulation during coding (speeding up the calculations), **coding_process** can be set to True, shortening the analyzed time frame (_time_start_, _time_end_, _frequency_) and disabling white noise (not coded jet neither for irradiation nor for demand, set in input file with _white_noise_demand_, _white_noise_weather_). 
+## Evaluated timeframe
 
 The results (NPV, LCOE, Annuity, fuel consumption) are scaled to **represent the real (annual) values** and are **not** the costs / consumption for the evaluated time period alone (see oemof_general.py)!
 
-        coding_process              = True
+
         if coding_process == True:
             evaluated_days          =  1 
             time_start              = pd.to_datetime('2018-07-07 0:00', format='%Y-%m-%d %H:%M')
-            time_end                = pd.to_datetime('2018-07-07 23:00', format='%Y-%m-%d %H:%M')
+            time_end       = time_start + pd.DateOffset(days=evaluated_days) - pd.DateOffset(hours=1)
             time_frequency          = 'H'
 
         else:
+            evaluated_days          =  1 
             time_start              = pd.to_datetime('2018-01-01 0:00', format='%Y-%m-%d %H:%M')
-            time_end                = pd.to_datetime('2018-12-31 23:00', format='%Y-%m-%d %H:%M')
+            time_end                = time_start + pd.DateOffset(days=evaluated_days) - pd.DateOffset(hours=1)
             time_frequency          = 'H'
 
         date_time_index = pd.date_range(start=time_start, end=time_end, freq=time_frequency)
 
 Currently, the tool can ONLY evaluate hourly timesteps.
-
-# Continuing sensitivity analysis and restoring results
-
-It is possible to continue a sensitivity analysis where it was interrupted by checking
-
-        restore_oemof_if_existant   = True
-
-Otherwise, all previous results will be deleted and should be manually moved to another folder, if they should be stored long-term!
