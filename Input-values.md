@@ -5,7 +5,7 @@ There are numerous input values that have to be provided for the model. Most of 
 or as an interval (_sensitivity_bounds_), thus being subject of the sensitivity analysis:
 
         sensitivity_bounds = {'variable_name':     
-            {'min': min_value,  'max': max_value,     'step': steplenght}}
+            {'min': min_value, 'max': max_value, 'step': steplenght}}
 
 
 # Costs and prices
@@ -21,9 +21,9 @@ Component costs are defined using above _wacc_ (used as discounting factor) as w
 
 Additional costs:
 
-        'project_cost_fix':	        0  #
-        'project_cost_opex':	        0  # \a
-        'project_life':	                20 # a
+        'project_cost_fix':    0  #
+        'project_cost_opex':   0  # \a
+        'project_life':        20 # a
 
 
 # Constraints
@@ -40,34 +40,34 @@ Additional costs:
 
 # Storage
 
-        'storage_capacity_max':	            1 	  # factor
-        'storage_capacity_min':	            0.2   # factor (1-DOD)
-        'storage_cost_investment':	    800   # /unit
-        'storage_cost_opex':	            0     # /unit/a
-        'storage_cost_var':	            0     # /kWh
-        'storage_Crate':	            1 	  # factor	
-        'storage_inflow_efficiency':	    0.9   # factor
-        'storage_initial_soc':	            None  # None or factor	
-        'storage_lifetime':	            6     # a
-        'storage_loss_timestep':	    0     # factor
-        'storage_outflow_efficiency':	    0.9   # factor
+        'storage_capacity_max':        1     # factor
+        'storage_capacity_min':        0.2   # factor (1-DOD)
+        'storage_cost_investment':     800   # /unit
+        'storage_cost_opex':           0     # /unit/a
+        'storage_cost_var':            0     # /kWh
+        'storage_Crate':               1 	  # factor	
+        'storage_inflow_efficiency':   0.9   # factor
+        'storage_initial_soc':         None  # None or factor	
+        'storage_lifetime':            6     # a
+        'storage_loss_timestep':       0     # factor
+        'storage_outflow_efficiency':  0.9   # factor
 
 # Fossil-fueled generator
 
         'genset_cost_investment':      800    # /unit
-        'genset_cost_opex':	       25     # /unit/a
-        'genset_cost_var':	       0.023  # /kWh
-        'genset_efficiency':	       0.33   # factor
-        'genset_lifetime':	       10     # a 
-        'genset_max_loading':	       1      # factor 
-        'genset_min_loading':	       0      # factor-
+        'genset_cost_opex':            25     # /unit/a
+        'genset_cost_var':             0.023  # /kWh
+        'genset_efficiency':           0.33   # factor
+        'genset_lifetime':             10     # a 
+        'genset_max_loading':          1      # factor 
+        'genset_min_loading':          0      # factor-
 
 # PV System
 
-        'pv_cost_investment':	            950  # \unit
-        'pv_cost_opex':	                    0    # \unit\a
-        'pv_cost_var':	                    0    # \kWh
-        'pv_lifetime':	                    20   # a
+        'pv_cost_investment':      950  # \unit
+        'pv_cost_opex':            0    # \unit\a
+        'pv_cost_var':             0    # \kWh
+        'pv_lifetime':             20   # a
 
 The PV system generation per kWp be based on a calculation with pvlib or can be provided by input parameters. The definition is not part of the dictionary list of simulation parameters.
 
@@ -99,8 +99,8 @@ Alternatively, PV irradiation data, temperature coefficient and panel efficiency
 
 # Point of Coupling (NOT IMPLEMENTED)
 
-        'pcoupling_cost_investment':	    1500   # \unit
-        'pcoupling_cost_opex':	            0      # \unit\a
-        'pcoupling_cost_var':	            0      # \kWh
-        'pcoupling_efficiency':	            0.98   # factor
-        'pcoupling_lifetime':	            20     # a
+        'pcoupling_cost_investment':   1500   # \unit
+        'pcoupling_cost_opex':         0      # \unit\a
+        'pcoupling_cost_var':          0      # \kWh
+        'pcoupling_efficiency':        0.98   # factor
+        'pcoupling_lifetime':          20     # a
