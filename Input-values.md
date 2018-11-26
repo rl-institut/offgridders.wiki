@@ -42,10 +42,10 @@ The distance to the main grid is not jet implemented, but will influence the bre
 
         'distance_to_grid':             10  # (NOT IMPLEMENTED) 
 
-# Blackouts
+# Blackouts (NOT IMPLEMENTED)
 
-        'blackout_frequency':           7, #  blackouts per month
-        'blackout_duration':            2, # hrs per blackout
+        'blackout_frequency':           7  # blackouts per month
+        'blackout_duration':            2  # hrs per blackout
 
 # Storage
 
