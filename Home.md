@@ -6,10 +6,10 @@ The micro grid simulator is a python3 tool utilizing the Open Energy Modelling F
 
 * Each input parameter can be set as a **sensitivity parameter**. Multiple demand profiles are possible. 
 
-* A set of [configurations](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file) can specify the simulation settings (in-/outputs, oemof settings)
+* A set of [**configurations**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file) can specify the simulation settings (in-/outputs, oemof settings)
 
-* Additional cases (eg. additional components, main grid interconnection) can be defined utilizing the [internal oemof component library](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Component-library:-oemof_generatemodel.py).
+* Additional cases (eg. additional components, main grid interconnection) can be defined utilizing the [internal oemof **component library**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Component-library:-oemof_generatemodel.py).
 
-* Fast computation - the OEM takes 40 +/-5 seconds for a year with hourly values, while the dispatch analysis (without nonconvex flow) takes 19 +/-1 seconds.
+* **Fast computation** - the OEM takes 40 +/-5 seconds for a year with hourly values, while the dispatch analysis (without nonconvex flow) takes 19 +/-1 seconds.
 
 The simulation results can be saved as .oemof files, and they are summarized in an .csv file.
