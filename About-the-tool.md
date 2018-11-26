@@ -1,9 +1,13 @@
 _Welcome to the simulator_grid-connected_micro_grid wiki!_
 
-The micro grid simulator is a python3-based tool to optimize micro grid systems and perform a dispatch-optimization. Currently, only off-grid micro grids with PV, storage and generator can be evaluated. Features:
+The micro grid simulator is a python3 tool utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)) to optimize micro grid systems and perform a dispatch-optimization of the optimized system. Currently, only off-grid micro grids with PV, storage and generator can be evaluated (overview of the energy system [here](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Energy-system:-Off-grid-micro-grid-system)). Features:
 
 * Multitude of [**input parameters**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Input-values).
 
 * Each input parameter can be set as a **sensitivity parameter**. Multiple demand profiles are possible. 
+
+* A set of [configurations](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file) can specify the simulation
+
+* Additional cases (eg. additional components, main grid interconnection) can be defined utilizing the [internal oemof component library](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Component-library:-oemof_generatemodel.py).
 
 The simulation results can be saved as .oemof files, and they are summarized in an .csv file.
