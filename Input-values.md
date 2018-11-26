@@ -17,14 +17,14 @@ While prices and related factors can be defined directly
         'price_electricity_main_grid':  0.20  # /unit (NOT IMPLEMENTED)
         'wacc':                         0.12  # factor
 
+Component costs are defined using above _wacc_ (used as discounting factor) as well as the investment costs (first time price of component per unit), the fixed annual operational costs (eg. operation and maintenance), the variable costs per kWh (eg. wear) and the components lifetime. While not explicitly implemented, one could try to put a economic value to the kWh-throughput of batteries to mirror their wear better than with the simplification of a constant lifetime. 
 
-    'price_electricity_main_grid':	    0.20,	#	/unit
-    #'price_fuel':	                    4.4,	#	/unit
-    'project_cost_fix':	                0,	#	not	implemented
-    'project_cost_opex':	            0,	#	not	implemented
-    'project_life':	                    20,
+Additional costs:
 
-Component costs are defined using above _wacc_ (used as discounting factor) as well as the investment costs (first time price of component per unit), the fixed annual operational costs (eg. operation and maintenance), the variable costs per kWh (eg. wear) and the components lifetime. While not explicitly implemented, one could try to put a economic value to the kWh-throughput of batteries to mirror their wear better than with the simplification of a constant lifetime.
+        'project_cost_fix':	        0  #
+        'project_cost_opex':	        0  # \a
+        'project_life':	                20 # a
+
 
 # Constraints
 
@@ -54,20 +54,20 @@ Component costs are defined using above _wacc_ (used as discounting factor) as w
 
 # Fossil-fueled generator
 
-    'genset_cost_investment':	        800    # /unit
-    'genset_cost_opex':	                25     # /unit/a
-    'genset_cost_var':	                0.023  # /kWh
-    'genset_efficiency':	        0.33   # factor
-    'genset_lifetime':	                10     # a 
-    'genset_max_loading':	        1      # factor 
-    'genset_min_loading':	        0      # factor-
+        'genset_cost_investment':      800    # /unit
+        'genset_cost_opex':	       25     # /unit/a
+        'genset_cost_var':	       0.023  # /kWh
+        'genset_efficiency':	       0.33   # factor
+        'genset_lifetime':	       10     # a 
+        'genset_max_loading':	       1      # factor 
+        'genset_min_loading':	       0      # factor-
 
 # PV System
 
-    'pv_cost_investment':	            950  # \unit
-    'pv_cost_opex':	                    0    # \unit\a
-    'pv_cost_var':	                    0    # \kWh
-    'pv_lifetime':	                    20   # a
+        'pv_cost_investment':	            950  # \unit
+        'pv_cost_opex':	                    0    # \unit\a
+        'pv_cost_var':	                    0    # \kWh
+        'pv_lifetime':	                    20   # a
 
 The PV system generation per kWp be based on a calculation with pvlib or can be provided by input parameters. The definition is not part of the dictionary list of simulation parameters.
 
@@ -99,8 +99,8 @@ Alternatively, PV irradiation data, temperature coefficient and panel efficiency
 
 # Point of Coupling (NOT IMPLEMENTED)
 
-    'pcoupling_cost_investment':	    1500 # \unit
-    'pcoupling_cost_opex':	            0    # \unit\a
-    'pcoupling_cost_var':	            0    # \kWh
-    'pcoupling_efficiency':	            0.98 # factor
-    'pcoupling_lifetime':	            20   # a
+        'pcoupling_cost_investment':	    1500   # \unit
+        'pcoupling_cost_opex':	            0      # \unit\a
+        'pcoupling_cost_var':	            0      # \kWh
+        'pcoupling_efficiency':	            0.98   # factor
+        'pcoupling_lifetime':	            20     # a
