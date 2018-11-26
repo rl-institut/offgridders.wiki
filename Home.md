@@ -12,4 +12,6 @@ The micro grid simulator is a python3 tool utilizing the Open Energy Modelling F
 
 * **Fast computation** - the OEM takes 40 +/-5 seconds for a year with hourly values, while the dispatch analysis (without nonconvex flow) takes 19 +/-1 seconds. Including a nonconvex flow (here: generator minimal loading), the dispatch optimization takes about 40 seconds.
 
+* **Restoring** previous simulation outputs and continuing sensitivity analysis without repeating previously performed optimizations.
+
 The simulation results can be saved as .oemof files, and they are summarized in an .csv file.
