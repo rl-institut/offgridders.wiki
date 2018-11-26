@@ -12,7 +12,7 @@ To ease the definition of the models cases, a library of the utilized buses and 
 
 * **fuel_fix**(_micro_grid_system, bus_fuel, experiment_): Creates fuel source "source_fuel" for fix capacity scenarios, ALWAYS without boundary condition of renewable share, as this can create infeasible scenarios.
 
-* **shortage(micro_grid_system, bus_electricity_mg, sum_demand_profile, experiment)**: Creates source for shortages "source_shortage" including boundary conditions  for maximal unserved demand and the variable costs of unserved demand.
+* **shortage**(_micro_grid_system, bus_electricity_mg, sum_demand_profile, experiment_): Creates source for shortages "source_shortage" including boundary conditions  for maximal unserved demand and the variable costs of unserved demand.
 
 * **maingrid**(_micro_grid_system, bus_electricity_ng, price_electricity_main_grid, experiment_): Creates main grid electricity source "source_maingrid" with variable_costs (electricity price).
 
