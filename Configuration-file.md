@@ -1,17 +1,16 @@
 The configuration file enables the user to adapt the simulation to ones need, as listed below. The input file should, however, not be overlooked, as it summarizes all simulation input data and especially enables a sensitivity analysis of a number of parameters. This file and the sensitivity parameters will be discussed in separate Wiki entries each.
 
 # Simulated cases
-* Checking all operational modes (cases) to be analyzed in **simulated_cases**
+* Checking all operational modes (cases) to be analyzed in **simulated_cases**. A base case OEM to determine necessary capacities is always performed.
 
         simulated_cases = {
             'mg_fixed': True, # dispatch with base oem capacities
-            'buyoff': False,
-            'parallel': False,
-            'adapted': False,
-            'oem_interconnected': False,
-            'backupgrid': False,
-            'buysell': False,
-            'mg_oem': False
+            'buyoff': False, # NOT IMPLEMENTED
+            'parallel': False,  # NOT IMPLEMENTED
+            'adapted': False,  # NOT IMPLEMENTED
+            'oem_interconnected': False,  # NOT IMPLEMENTED
+            'backupgrid': False,  # NOT IMPLEMENTED
+            'buysell': False,  # NOT IMPLEMENTED
         }
 
 ## Additional settings
@@ -100,3 +99,11 @@ The results (NPV, LCOE, Annuity, fuel consumption) are scaled to **represent the
         date_time_index = pd.date_range(start=time_start, end=time_end, freq=time_frequency)
 
 Currently, the tool can ONLY evaluate hourly timesteps.
+
+# Continuing sensitivity analysis and restoring results
+
+It is possible to continue a sensitivity analysis where it was interrupted by checking
+
+        restore_oemof_if_existant   = True
+
+Otherwise, all previous results will be deleted and should be manually moved to another folder, if they should be stored long-term!
