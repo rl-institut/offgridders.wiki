@@ -14,4 +14,6 @@ The micro grid simulator is a python3 tool utilizing the Open Energy Modelling F
 
 * **Restoring** previous simulation outputs and continuing sensitivity analysis without repeating previously performed optimizations.
 
+* **Results** are saved in .csv file
+
 The simulation results can be saved as .oemof files, and they are summarized in an .csv file.
