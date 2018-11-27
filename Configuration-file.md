@@ -13,6 +13,8 @@ It is possible to continue a sensitivity analysis where it was interrupted by ch
 
 Otherwise, all previous results will be deleted and should be manually moved to another folder, if they should be stored long-term!
 
+For this setting to work, **setting_save_oemofresults** also has to be set to True.
+
 # Simulated cases
 * Checking all operational modes (cases) to be analyzed in **simulated_cases**. A base case OEM to determine necessary capacities is always performed.
 
