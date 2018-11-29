@@ -16,6 +16,11 @@ Otherwise, all previous results will be deleted and should be manually moved to 
 For this setting to work, **setting_save_oemofresults** also has to be set to True.
 
 # Simulated cases
+* Base case OEM is by default performed without minimal loading of generators, enabling sizing of generators. If a minimal loading has to be taken into account, then the setting  **base_case_with_min_loading** fixes the generator capacity to the demand peak value (without security margin).
+
+            base_case_with_min_loading = True
+
+
 * Checking all operational modes (cases) to be analyzed in **simulated_cases**. A base case OEM to determine necessary capacities is always performed.
 
         simulated_cases = {
