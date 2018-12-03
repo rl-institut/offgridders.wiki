@@ -1,10 +1,10 @@
 Intermediately, following operational modes will be analyzed:
 
-* Interconnection of a off-grid micro grid to the national grid (consumption)
-* Interconnection of a off-grid micro grid to the national grid (consumption and feed-in)
+* Interconnection of off-grid micro grid to national grid (consumption)
+* Interconnection of off-grid micro grid to national grid (consumption and feed-in)
 * Optimal local capacities for off-grid site with national grid access
 
-# Interconnection of a off-grid micro grid to the national grid
+# Interconnection of off-grid micro grid to national grid
 
 This case analyses the dispatch the capacities in an implemented off-grid micro grid sized within the base case scenario. It takes into account blackout events. To eliminate the influence of blackouts on this case set both _blackout_duration_ and _blackout_frequency_ in the input list to 0. Two cases can be analyzed:
 
