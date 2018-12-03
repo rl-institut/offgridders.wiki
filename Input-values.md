@@ -14,7 +14,8 @@ While prices and related factors can be defined directly
 
         'price_fuel':                   10    # /unit
         'combustion_value_fuel':        9.41  # kWh/unit
-        'price_electricity_main_grid':  0.20  # /unit (NOT IMPLEMENTED)
+        'maingrid_electricity_price':	    0.20,	# /unit
+        'maingrid_feedin_tariff':   	    0.12,	# /unit
         'wacc':                         0.12  # factor
         'project_life':                 20    # a
 
