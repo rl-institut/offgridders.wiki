@@ -6,15 +6,13 @@ Intermediately, following operational modes will be analyzed:
 
 # Interconnection of a off-grid micro grid to the national grid
 
-This case analyses the dispatch the capacities in an implemented off-grid micro grid sized within the base case scenario. It takes into account blackout events. To eliminate the influence of blackouts on this case set both _blackout_duration_ and _blackout_frequency_ in the input list to 0.
+This case analyses the dispatch the capacities in an implemented off-grid micro grid sized within the base case scenario. It takes into account blackout events. To eliminate the influence of blackouts on this case set both _blackout_duration_ and _blackout_frequency_ in the input list to 0. Two cases can be analysed:
 
-## Point of common coupling allows electricity consumption
+1) Only electricity consumption through point of common coupling: 
+An interconnection with the main grid only allows consumption from the national grid, as long as the grid is not subject to blackouts. 
 
-An interconnection only allows consumption from the national grid, as long as the grid is not subject to blackouts. 
-
-## Point of common coupling allows electricity consumption and feed in
-
-An interconnection allows consumption from as well as feed-into the national grid, as long as the grid is not subject to blackouts. 
+2) Electricity consumption and feed-in:
+An interconnection with the main grid  allows consumption from as well as feed-into the national grid, as long as the grid is not subject to blackouts. 
 
 #  Optimal local capacities for off-grid site with national grid access
 
