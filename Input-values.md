@@ -7,7 +7,6 @@ or as an interval (_sensitivity_bounds_), thus being subject of the sensitivity 
         sensitivity_bounds = {'variable_name':     
             {'min': min_value, 'max': max_value, 'step': steplenght}}
 
-
 # Costs and prices
 
 While prices and related factors can be defined directly
@@ -43,7 +42,16 @@ The distance to the main grid is not jet implemented, but will influence the bre
 
         'distance_to_grid':             10  # (NOT IMPLEMENTED) 
 
-# Blackouts (NOT IMPLEMENTED)
+
+# Main grid
+
+        'maingrid_distance':              10     # (not implemented)
+        'maingrid_extension_cost_investment':  15000  # /km (not implemented)
+        'maingrid_extension_cost_opex':        0      # /km/a (not implemented)
+        'maingrid_electricity_price':     0.20   # /unit
+        'maingrid_feedin_tariff':         0.12   # /unit
+
+# Blackouts 
 
         'blackout_duration':                2  # hrs per blackout
         'blackout_duration_std_deviation'   0  # While programming
