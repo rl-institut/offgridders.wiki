@@ -1,7 +1,7 @@
 Intermediately, following operational modes will be analyzed:
 
-* Interconnection of off-grid micro grid to national grid (consumption)
-* Interconnection of off-grid micro grid to national grid (consumption and feed-in)
+* Off-grid micro grid interconnecting to national grid (consumption)
+* Off-grid micro grid interconnecting to national grid (consumption and feed-in)
 * Optimal local capacities for off-grid site with national grid access
 
 # General remarks regarding computation of parameters
@@ -24,10 +24,20 @@ To include project development costs, it's annuity and NPV have to be added resp
 
 ## Partly OEM and dispatch analysis
 
+When including components with fixed capacities in an OEM, ie. by 
 
+* adding a fixed-capacity generator with load minimum 
+* optimizing the capacities of a grid-tied micro grid with fixed point of common coupling
 
+or when performing a dispatch analysis, in which all capacities are fixed, the investment costs of all capacities are not considered. They can not be influenced by the optimization process and thus exempted from calculations. A dispatch analysis thus finds the operation with the least marginal costs. To be able to compare the results later in-between cases, the fixed costs have to be added according to the concept of the analyzed case. This can mean:
 
-# Interconnection of off-grid micro grid to national grid
+* Adding capital costs of the point of common coupling according to it's capacity in case of OEM of an grid-tied micro grid
+
+* Adding capital costs of the point of common coupling according to it's capacity in case of dispatch analysis of an interconnecting micro grid
+
+* Adding capital costs of diesel generators to objective value of OEM with generator with minimal loading
+
+# Off-grid micro grid interconnecting to national grid
 
 This case analyses the dispatch the capacities in an implemented off-grid micro grid sized within the base case scenario. It takes into account blackout events. To eliminate the influence of blackouts on this case set both _blackout_duration_ and _blackout_frequency_ in the input list to 0. Two cases can be analyzed:
 
