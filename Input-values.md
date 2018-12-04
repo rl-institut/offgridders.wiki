@@ -46,6 +46,7 @@ The distance to the main grid is not jet implemented, but will influence the bre
         'maingrid_distance':              10     # (not implemented)
         'maingrid_extension_cost_investment':  15000  # /km (not implemented)
         'maingrid_extension_cost_opex':        0      # /km/a (not implemented)
+        'maingrid_extension_lifetime':        0      # /km/a (not implemented)
         'maingrid_electricity_price':     0.20   # /unit
         'maingrid_feedin_tariff':         0.12   # /unit
 
