@@ -1,0 +1,1 @@
+The evaluation of the oemof-results is case-specific.
