@@ -6,9 +6,9 @@ The micro grid simulator is a python3 tool utilizing the Open Energy Modelling F
     * Without generator with minimal loading
     * With generator with minimal loading (fix capacity)
 
-* Dispatch optimization of off-grid micro grid with base case capacities
+* **Dispatch optimization of off-grid micro grid** with base case capacities
 
-* Off-grid micro grid with base case capacities interconnecting with national grid
+* **Off-grid micro grid** with base case capacities **interconnecting with national grid**
     * Only consumption from national grid
     * Consumption from and feed-in to national grid 
 
