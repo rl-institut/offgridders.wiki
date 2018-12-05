@@ -76,6 +76,13 @@ During simulation, a number of graphs can be generated (**display_graphs_solar**
         print_simulation_invest     = False  
         print_simulation_experiment = False  
 
+# Results saved to csv-file
+
+        results_demand_characteristics      = True
+        results_blackout_characteristics    = True
+        results_annuities                   = True
+        results_costs                       = True
+
 # Oemof settings
  
 In general, the solver of oemof is set to cbc (**solver**). The solver output (**solver_verbose**) is not shown if False. 
