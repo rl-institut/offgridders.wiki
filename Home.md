@@ -1,6 +1,14 @@
 _Welcome to the simulator_grid-connected_micro_grid wiki!_
 
-The micro grid simulator is a python3 tool utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)) to optimize micro grid systems and perform a dispatch-optimization of the optimized system. Currently, only off-grid micro grids with PV, storage and generator can be evaluated (overview of the energy system [here](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Energy-system:-Off-grid-micro-grid-system)). Features:
+The micro grid simulator is a python3 tool utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)) to optimize micro grid systems and perform a dispatch-optimization of the optimized system. Currently, following configurations can be evaluated:
+
+* ** Base case** Off-grid micro grid with PV, storage and generator(overview of the energy system [here](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Energy-system:-Off-grid-micro-grid-system)). Either with or without generator with minimal loading.
+
+* Off-grid micro grid with base case capacities interconnecting with national grid
+    * Only consumption from national grid
+    * Consumption from and feed-in to national grid 
+
+Features:
 
 * Multitude of [**input parameters**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Input-values).
 
@@ -10,7 +18,7 @@ The micro grid simulator is a python3 tool utilizing the Open Energy Modelling F
 
 * Additional cases (eg. additional components, main grid interconnection) can be defined utilizing the [internal oemof **component library**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Component-library:-oemof_generatemodel.py).
 
-* **Fast computation** - the OEM takes 40 +/-5 seconds for a year with hourly values, while the dispatch analysis (without nonconvex flow) takes 19 +/-1 seconds. Including a nonconvex flow (here: generator minimal loading), the dispatch optimization takes about 40 seconds.
+* **Fast computation** - the OEM takes 40 +/-5 seconds for a year with hourly values, while the dispatch analysis (without nonconvex flow) takes 19 +/-1 seconds. With a nonconvex flow (here: generator minimal loading) the dispatch optimization takes about 40 seconds, while the OEM takes as long as 360 seconds.
 
 * **Restoring** previous simulation outputs and continuing sensitivity analysis without repeating previously performed optimizations.
 
