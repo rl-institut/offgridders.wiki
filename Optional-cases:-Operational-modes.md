@@ -1,5 +1,6 @@
-Intermediately, following operational modes will be analyzed:
+Currently, following operational modes will be analyzed, mostly with capacities resulting from the [base case](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Base-case:-Off-grid-micro-grid):
 
+* Off-grid micro grid with fixed capacities
 * Off-grid micro grid interconnecting to national grid (consumption)
 * Off-grid micro grid interconnecting to national grid (consumption and feed-in)
 * Optimal local capacities for off-grid site with national grid access
