@@ -38,6 +38,8 @@ or when performing a dispatch analysis, in which all capacities are fixed, the i
 
 * Adding capital costs of diesel generators to objective value of OEM with generator with minimal loading
 
+# Off-grid micro grid with fixed capacities
+
 # Off-grid micro grid interconnecting to national grid
 
 This case analyses the dispatch the capacities in an implemented off-grid micro grid sized within the base case scenario. It takes into account blackout events. To eliminate the influence of blackouts on this case set both _blackout_duration_ and _blackout_frequency_ in the input list to 0. Two cases can be analyzed:
