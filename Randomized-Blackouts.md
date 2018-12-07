@@ -13,6 +13,8 @@ To randomize the blackout events that a grid is subjected to, both average month
 
 As always, each parameter can be part of the sensitivity analysis.
 
+## Creating a grid availability timeseries
+
 First, the number of blackouts during each month of the year is randomized utilizing the numpy normal distribution:
 
         blackout_events_per_month = np.random.normal(
@@ -20,27 +22,31 @@ First, the number of blackouts during each month of the year is randomized utili
             scale=experiment['blackout_frequency_std_deviation'] * experiment['blackout_frequency'],  # Standard deviation
             size=12)  # random values for number of blackouts
 
-If necessary, the number of events is adjusted to the timeframe analysed.
+If necessary, the number of events is adjusted to the time frame analyzed.
 
         blackout_events_per_timeframe = int(round(sum(blackout_events_per_month) / 365 * evaluated_days))
 
-
-Knowing the total number of expected blackouts, their duration is defined utilizing the numpy normal distribution:
+Each blackout event is then assigned a specific blackout duration. Knowing the total number of expected blackouts, their duration is defined utilizing the numpy normal distribution:
 
         blackout_event_durations = np.random.normal(
             loc=experiment['blackout_duration'],  # median value: blackout duration
             scale= experiment['blackout_frequency_std_deviation']* experiment['blackout_duration'],  # sigma (as far as I remember)
             size=number_of_blackouts)  # random values for number of blackouts
 
-From the timeframe analyzed, a random set of items equalling the number of blackouts is generated from it's datatime index utilizing the pandas sampeling function:
+To fit the time step resolution of the simulation, the blackout duration is rounded. It could be advisable to integrate eg. a 15-Minute resolution to properly analyse blackout events during the simulation.
+
+From the time frame analyzed, a random set of items equaling the number of blackouts is generated from it's data time index utilizing the pandas sampling function:
 
         time_of_blackout_events = pd.Series([1 for i in range(0, len(date_time_index))],
                                             index=date_time_index).sample(
             n=blackout_events_per_timeframe, # number of events
             replace=False) # no replacements!
 
+The grid availability Series is then created, covering the whole simulated time frame. It's values are 0 (grid not available) and 1 (grid available). A new blackout starts when the timestamp of grid availability equals timestamp of occurring blackout event. It stops when its duration is met. 
  
+If blackouts overlap, this event will be displayed in the command line, but no additional blackout added. That way, the real number of blackouts experienced might be lower that the randomized expected value, while the mean duration could increase. Both values, real number of blackouts and total blackout duration, will be saved in the simulation results. 
 
+## Loading previous grid availability timeseries
 
 To enable the recalculation of a set of experiments, all grid availability time series are saved to an csv-file. Enabeling the option _restore_blackouts_if_existant_ will load previously generated series. 
 
