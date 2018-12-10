@@ -2,9 +2,9 @@ Sometimes, a scenario analyzed by oemof needs additional constraints for a prope
 
 In the case of this tool, a constraint defining minimal grid-stabilizing capacities (fossil-fulled generator, storage) was needed. The constraint has to be full-filled in every time step, but also accesses constants and optimized investment capacities. The procedure to add this customized constraint shall be described below.
 
-1) Creating separate file "constraints_custom.py"
+## General structure of a constraint
 
-Load pyomo library and define your constraint. Arguments submitted to the function are the model and  arguments specific to your constraint:
+Create a separate file "constraints_custom.py". Load pyomo library and define your constraint. Arguments submitted to the function are the model and  arguments specific to your constraint:
 
         import pyomo.environ as po
 
@@ -29,8 +29,14 @@ Do not forget to describe your constraint for later use. General code, eg. extra
 
             return model
 
+## Calling constant values from the component definitions
 
-2) Including constraint in model
-`
-import constraints_custom as constraints
-`
+## Calling flows
+
+## Calling investment variables
+
+## Including the constraint into the oemof-model
+
+
+         import constraints_custom as constraints
+
