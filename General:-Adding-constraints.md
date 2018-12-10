@@ -6,14 +6,13 @@ In the case of this tool, a constraint defining minimal grid-stabilizing capacit
 
 Load pyomo library and define your constraint. Arguments submitted to the function are the model and  arguments specific to your constraint. Do not forget to describe your constraint for later use.
 
-`import pyomo.environ as po'
+        import pyomo.environ as po'
 
-`def stability_criterion(model, stability_limit):'
-`´´´`
-`Constraint description`
-`´´´`
-    `return model`
-`
+        def stability_criterion(model, stability_limit):
+        ´´´
+        Constraint description
+        ´´´
+            return model
 
 The 
 
