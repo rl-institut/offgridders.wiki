@@ -4,14 +4,7 @@ In the case of this tool, a constraint defining minimal grid-stabilizing capacit
 
 ## General structure of a constraint
 
-Create a separate file "constraints_custom.py". Load pyomo library and define your constraint. Arguments submitted to the function are the model and  arguments specific to your constraint:
-
-        import pyomo.environ as po
-
-        def stability_criterion(model, stability_limit):
-            return model
-
-Do not forget to describe your constraint for later use. General code, eg. extracting constant data from the model, will be placed right into the function _stability_criterion_. The rule itself will be placed into the subfunction _stability_rule_, with above mentioned arguments:
+Create a separate file "constraints_custom.py". Load pyomo library and define your constraint. Arguments submitted to the function are the model and  arguments specific to your constraint. Do not forget to describe your constraint for later use. 
 
         import pyomo.environ as po
 
@@ -19,10 +12,20 @@ Do not forget to describe your constraint for later use. General code, eg. extra
             ´´´
             Constraint description
             ´´´
+            return model
+
+General code, eg. extracting constant data from the model, will be placed right into the function _stability_criterion_. The rule itself will be placed into the subfunction _stability_rule_, with above mentioned arguments. The using the pyomo function **po.Constraints**, the _stability_rule_ is added to the model and thus the lp file for the optimization. 
+
+        import pyomo.environ as po
+
+        def stability_criterion(model, stability_limit):
+            
             # general code 
 
             def stability_rule(model): 
+
                 # value definition
+
                 return value >= stability_limit * demand
 
             model.stability_criterion = po.Constraints(rule=stability_rule)
