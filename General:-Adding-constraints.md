@@ -8,7 +8,7 @@ Create a separate file "constraints_custom.py". Load pyomo library and define yo
 
         import pyomo.environ as po
 
-        def stability_criterion(model, stability_limit):
+        def stability_criterion(model, limit):
             ´´´
             Constraint description
             ´´´
@@ -18,28 +18,43 @@ General code, eg. extracting constant data from the model, will be placed right 
 
         import pyomo.environ as po
 
-        def stability_criterion(model, stability_limit):
+        def stability_criterion(model, limit):
             
-            # general code 
+            # (1) general code 
 
             def stability_rule(model): 
 
-                # value definition
+                # (2) value definition
 
-                return value >= stability_limit * demand
+                return # (3) equation expressing constraint
 
             model.stability_criterion = po.Constraints(rule=stability_rule)
 
             return model
 
-## Calling constant values from the component definitions
+## Defining the constraint 
 
-## Calling flows
+### Calling constant values from the component definitions
 
-## Calling investment variables
+### Calling flows
+
+### Calling investment variables
+
+### The return value
 
 ## Including the constraint into the oemof-model
 
+A constraint can be added to the oemof energysystem after adding all components and creating the model using solph:
 
          import constraints_custom as constraints
+         ...
+         micro_grid_system = solph.EnergySystem(timeindex=date_time_index)
+         ... # Lenghly model description)
+         model = solph.Model(micro_grid_system)
+
+         limit=0.5
+         constraints.stability_criterion(model, limit)
+
+         model.solve(solver = solver)
+
 
