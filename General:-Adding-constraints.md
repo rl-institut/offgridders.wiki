@@ -36,9 +36,42 @@ General code, eg. extracting constant data from the model, will be placed right 
 
 ### Calling constant values from the component definitions
 
+
+
 ### Calling flows
 
-### Calling investment variables
+Flows between buses for each time step  can be called with 
+
+        model.flow[bus1, bus2, t]
+
+### Calling InvestmentFLow values
+
+I don't know how to explicitly call a value from a flow between given component 
+"component_name" and bus "busname". Instead, I had to loop over all InvestmentFlow variables and check manually for those names. Probably not the most efficient thing to do...
+
+        potential_kW_genset = 0
+        if hasattr(model, "InvestmentFlow"):
+            for i,o in model.InvestmentFlow.invest:
+                if str(i)=='transformer_fuel_generator' and str(o)=='bus_electricity_mg':
+                    if isnan(model.InvestmentFlow.invest[i, o].value)==False:
+                        potential_kWh_genset +=model.InvestmentFlow.invest[i, o].value
+
+Alternatively, I could check for the type of component and evaluate it - that way I would not need to add multiple generators. In case of MG with PCC this only makes sense when adding the grid availability value to it's parameter. Otherwise the stability constraint is always fullfilled.
+
+            import oemof
+            ...
+            if isinstance(i, oemof.solph.network.Transformer)  and str(o)=='bus_electricity_mg':
+                if isnan(model.InvestmentFlow.invest[i, o].value)==False:
+                    potential_kW_genset_inverters += model.InvestmentFlow.invest[i,o].value
+
+Possible classes are:
+
+* oemof.solph.components.GenericStorage
+* oemof.solph.network.Transformer
+* oemof.solph.network.Source
+* oemof.solph.network.Sink
+* oemof.solph.network.Bus
+
 
 ### The return value
 
