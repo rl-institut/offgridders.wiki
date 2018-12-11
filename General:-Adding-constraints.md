@@ -36,7 +36,7 @@ General code, eg. extracting constant data from the model, will be placed right 
 
 ### Calling constant values from the component definitions
 
-
+module.flows
 
 ### Calling flows
 
@@ -53,7 +53,7 @@ I don't know how to explicitly call a value from a flow between given component
         if hasattr(model, "InvestmentFlow"):
             for i,o in model.InvestmentFlow.invest:
                 if str(i)=='transformer_fuel_generator' and str(o)=='bus_electricity_mg':
-                    if isnan(model.InvestmentFlow.invest[i, o].value)==False:
+                    if isinstance(model.InvestmentFlow.invest[i, o].value, int):
                         potential_kWh_genset +=model.InvestmentFlow.invest[i, o].value
 
 Alternatively, I could check for the type of component and evaluate it - that way I would not need to add multiple generators. In case of MG with PCC this only makes sense when adding the grid availability value to it's parameter. Otherwise the stability constraint is always fullfilled.
@@ -61,7 +61,7 @@ Alternatively, I could check for the type of component and evaluate it - that wa
             import oemof
             ...
             if isinstance(i, oemof.solph.network.Transformer)  and str(o)=='bus_electricity_mg':
-                if isnan(model.InvestmentFlow.invest[i, o].value)==False:
+                if isinstance(model.InvestmentFlow.invest[i, o].value, int):
                     potential_kW_genset_inverters += model.InvestmentFlow.invest[i,o].value
 
 Possible classes are:
