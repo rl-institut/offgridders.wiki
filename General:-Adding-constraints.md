@@ -46,6 +46,8 @@ Flows between buses for each time step  can be called with
 
 ### Calling InvestmentFLow values from "module" (indirect)
 
+Calling InvestmentFlows indirectly makes most sense, if a certain class of components/busses is subjected to the constraint and if you can not or do not want to group it's element.
+
 I don't know how to explicitly call a value from a flow between given component 
 "component_name" and bus "busname". Instead, I had to loop over all InvestmentFlow variables and check manually for those names. Probably not the most efficient thing to do...
 
