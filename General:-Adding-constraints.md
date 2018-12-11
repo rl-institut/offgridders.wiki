@@ -38,13 +38,13 @@ General code, eg. extracting constant data from the model, will be placed right 
 
 module.flows
 
-### Calling flows
+### Calling flows from "module"
 
 Flows between buses for each time step  can be called with 
 
         model.flow[bus1, bus2, t]
 
-### Calling InvestmentFLow values
+### Calling InvestmentFLow values from "module" (indirect)
 
 I don't know how to explicitly call a value from a flow between given component 
 "component_name" and bus "busname". Instead, I had to loop over all InvestmentFlow variables and check manually for those names. Probably not the most efficient thing to do...
@@ -71,6 +71,17 @@ Possible classes are:
 * oemof.solph.network.Source
 * oemof.solph.network.Sink
 * oemof.solph.network.Bus
+
+### Calling values from "module" (direct)
+
+To directly call values of flows from module, the constraint has to have the oemof-objects of component and bus **directly** as an argument. Then, calling their values is much easier (optional in investment-mode or fixed):
+
+        if hasattr(model, "InvestmentFlow"): # genset capacity subject to oem
+                if isinstance(model.InvestmentFlow.invest[genset, el_bus].value, int):
+                    CAP_genset += model.InvestmentFlow.invest[genset, el_bus].value
+        else: # genset capacity subject to oem
+            if isinstance( module.flows[genset, el_bus].nominal_capacity, int):
+                CAP_genset = module.flows[genset, el_bus].nominal_capacity
 
 
 ### The return value
