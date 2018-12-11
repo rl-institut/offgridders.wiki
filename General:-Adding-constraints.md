@@ -44,6 +44,22 @@ Flows between buses for each time step  can be called with
 
         model.flow[bus1, bus2, t]
 
+### Directly accessing attributes of Flows in an oemof-model
+
+To directly call values of flows from module, the constraint has to have the oemof-objects of component and bus **directly** as an argument. Then, calling their values is much easier (optional in investment-mode or fixed):
+
+        # genset capacity subject to oem
+        if hasattr(model, "InvestmentFlow"): 
+                if isinstance(model.InvestmentFlow.invest[genset, el_bus].value, int):
+                    CAP_genset += model.InvestmentFlow.invest[genset, el_bus].value
+        # genset capacity subject to dispatch
+        else: 
+            if isinstance( module.flows[genset, el_bus].nominal_capacity, int):
+                CAP_genset = module.flows[genset, el_bus].nominal_capacity
+
+
+### Directly accessing timestep values of flows 
+
 ### Indirectly accessing attributes of Flows of an oemof-model
 
 Calling constant attributes of Flows or InvestmentFlows indirectly makes most sense, if a certain class of components/busses is subjected to the constraint and if you can not or do not want to group it's element. Possible classes can be:
@@ -74,7 +90,7 @@ To use a whole class of oemof-objects, it is possible to search for this class i
 
 This is not used in the tool, as calling for the general transformer would also include the PCC of an interconnected micro grid without taking into account grid availability - the stability constraint would always be full-filled, even though the grid could not aid the MG during blackouts. 
 
-It is not possible to call an element (given flow) by the name of the component "component_name" and bus "busname". If names are to be used, then it is necessary to loop over all InvestmentFlow entries and check manually for those names. With multiple instances like this, it might be better to access the oemof-object directly (see below section).
+It is not possible to call an element (given flow) by the name of the component "component_name" and bus "busname". If names are to be used, then it is necessary to loop over all InvestmentFlow entries and check manually for those names. With multiple instances like this, it might be better to access the oemof-object directly (see above section).
 
 The code to access a specific transformer with the name 'transformer_fuel_generator',  which can either be subject to an Investment optimization or a dispatch optimization, is:
 
@@ -92,21 +108,6 @@ The code to access a specific transformer with the name 'transformer_fuel_genera
             for i,o in model.Flows:
                 if str(i)=='transformer_fuel_generator' and str(o)=='bus_electricity_mg':
                     CAP_genset += module.flows[i, o].nominal_capacity
-
-### Directly accessing attributes of Flows in an oemof-model
-
-To directly call values of flows from module, the constraint has to have the oemof-objects of component and bus **directly** as an argument. Then, calling their values is much easier (optional in investment-mode or fixed):
-
-        if hasattr(model, "InvestmentFlow"): # genset capacity subject to oem
-                if isinstance(model.InvestmentFlow.invest[genset, el_bus].value, int):
-                    CAP_genset += model.InvestmentFlow.invest[genset, el_bus].value
-        else: # genset capacity subject to dispatch
-            if isinstance( module.flows[genset, el_bus].nominal_capacity, int):
-                CAP_genset = module.flows[genset, el_bus].nominal_capacity
-
-
-### Directly accessing timestep values of flows 
-
 
 
 ## Including the constraint into the oemof-model
