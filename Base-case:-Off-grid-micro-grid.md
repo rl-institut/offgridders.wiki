@@ -1,3 +1,5 @@
+**add info on storage, pv, etc**
+
 While the simulation tool will later analyze a multitude of operational modes of micro grids interconnected to an unreliable national grid, its main focus is currently to optimize the energy mix of an off-grid micro grid system. Later on, this OEM will pose the base case of the study.
 
 The micro grid is designed as a hybrid micro grid with a fossil-fuelled generator, PV panels and storage. The technical specifications used can be edited in the input file and they can also undergo a sensitivity analysis. The underlying assumptions regarding component behaviour are mentioned below. The base case optimization can be performed either without regards to a minimal loading of the genset or including this minimal loading, leading to a higher computation time (40s vs 360 s).
