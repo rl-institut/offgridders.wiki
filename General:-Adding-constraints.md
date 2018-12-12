@@ -34,17 +34,7 @@ General code, eg. extracting constant data from the model, will be placed right 
 
 ## Defining the constraint 
 
-### Calling constant values from the component definitions
-
-module.flows
-
-### Calling flows from "module"
-
-Flows between buses for each time step  can be called with 
-
-        model.flow[bus1, bus2, t]
-
-### Directly accessing attributes of Flows in an oemof-model
+### Directly accessing attributes of Flows in an oemof-model (1)
 
 To directly call values of flows from module, the constraint has to have the oemof-objects of component and bus **directly** as an argument. Then, calling their values is much easier (optional in investment-mode or fixed):
 
@@ -58,7 +48,40 @@ To directly call values of flows from module, the constraint has to have the oem
 
 ### Directly accessing timestep values of flows 
 
-### Indirectly accessing attributes of Flows of an oemof-model
+When a bus-component combination is an argument of the constraint, accessing it's connected flow is easy:
+
+            demand = model.flow[el_bus,sink_demand,t]
+
+When accessing the flows of a storage, one has to make a distinction between a storage subject to investment optimization or dispatch optimization:
+
+            # Storage subject to OEM
+            if hasattr(model, "InvestmentFlow"): 
+                storage_capacity += model.GenericInvestmentStorageBlock.capacity[storage, t]
+            # Fixed storage subject to dispatch
+            else: 
+                storage_capacity += model.GenericStorageBlock.capacity[storage, t]
+
+### Calling attibutes from the component definitions (2)
+
+When a component is an argument of the constraint, accessing it's attributes is easy:
+
+        invest_relation_output_capacity = storage.invest_relation_output_capacity
+
+Make sure that this value is defined for your component.
+
+
+### Equation for pyomo (3)
+
+The constraint itself is defined by an equation (<=, ==, >=). Make sure, that your equation does not result in a value (True/False) but in the generation of an commonly applicable rule. This can happen if you print out results during coding the constraint and use calls like _model.flow[el_bus,sink_demand,t].value_.
+
+                expr = CAP_genset + storage_capacity * storage.invest_relation_output_capacity\
+                       >= stability_limit * demand
+
+To make sure this rule is applied to every timestep, you can either explicitly loop over the expression - or you perform po.Constraints with the argument model.TIMESTEPS while leaving t as an argument of your rule.
+
+        model.stability_constraint = po.Constraint(model.TIMESTEPS, rule=stability_rule)
+
+### Sidenotes: Indirectly accessing attributes of Flows of an oemof-model (1)
 
 Calling constant attributes of Flows or InvestmentFlows indirectly makes most sense, if a certain class of components/busses is subjected to the constraint and if you can not or do not want to group it's element. Possible classes can be:
 
@@ -169,5 +192,4 @@ A constraint can be added to the oemof energysystem after adding all components 
          constraints.stability_criterion(model, limit)
 
          model.solve(solver = solver)
-
 
