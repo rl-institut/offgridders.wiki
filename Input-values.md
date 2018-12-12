@@ -25,12 +25,14 @@ Additional costs:
         
 # Constraints
 
-If the simulation settings [simulation settings](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file) allow demand shortage
+If the stability constraint is activated in the simulation settings [simulation settings](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file), the stability limit in terms of minimal share of demand that the system should be able to meet in case of volatilities by fossil-fuelled generation or battery discharge has to be defined:
+
+        'stability_limit':     0.5 # factor of demand
+
+Same goes for allowed demand shortage (a setting in the config-file): define the boundaries of the shortage an enumerate the shortage.
 
         'max_share_unsupplied_load':    0   # factor
         'costs_var_unsupplied_load':    10  # /kWh
-
-define the boundaries of the shortage an enumerate the shortage.
 
 The minimal renewable factor can currently only be defined for off-grid micro grids: The boundary is only included in the fuel source, while electricity consumed from the main grid would also have to be counted as non-renewable energy (at least partly).
 
