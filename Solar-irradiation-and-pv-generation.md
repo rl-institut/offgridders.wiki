@@ -1,3 +1,5 @@
+**update!!**
+
 # Option 1: Read from File (OPERATIONAL)
 
 # Option 2: Pure calculation based on pvlib (NOT OPERATIONAL)
