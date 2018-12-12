@@ -1,3 +1,5 @@
+**update!!**
+
 A micro grid with PV generation can only be called stable during operation, if a large enough fossil-fuelled generator or storage capacity exists. To ensure, that the micro grids optimized adhere to this stability criteria, an oemof-constraint was introduced. It...
 
 * Limits PV generation penetration to 50~% in a micro grid without storage
