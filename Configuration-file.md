@@ -13,6 +13,8 @@ It is possible to continue a sensitivity analysis where it was interrupted by ch
 
 Otherwise, all previous results will be deleted and should be manually moved to another folder, if they should be stored long-term!
 
+Please keep in mind that the oemof-files are saved with the name of their case, if present, their sensitivity case. Changes in the config-file will not generate a new oemof-file, so when changing general settings here, _restore_oemof_if_existant_ should be disabled!
+
 For this setting to work, **setting_save_oemofresults** also has to be set to True.
 
 # Simulated cases
