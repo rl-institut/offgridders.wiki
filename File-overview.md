@@ -1,3 +1,5 @@
+**updates neccessary!!**
+
 # Main script
 
 The script **main_tool.py** is the central script to the micro grid simulation tool. Input data is pre-processed here, pv generation and demand read from file or estimated. The loop of the sensitivity analysis is included here, looping over all cases defined in the configuration file.
