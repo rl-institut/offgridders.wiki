@@ -1,4 +1,4 @@
-** updates neccessary in this section ?**
+**updates neccessary in this section**
 
 ## Option 1: Read from file (OPERATIONAL)
 
