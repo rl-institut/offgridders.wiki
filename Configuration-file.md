@@ -13,9 +13,9 @@ It is possible to continue a sensitivity analysis where it was interrupted by ch
 
 Otherwise, all previous results will be deleted and should be manually moved to another folder, if they should be stored long-term!
 
-Please keep in mind that the oemof-files are saved with the name of their case, if present, their sensitivity case. Changes in the config-file will not generate a new oemof-file, so when changing general settings here, _restore_oemof_if_existant_ should be disabled!
-
 For this setting to work, **setting_save_oemofresults** also has to be set to True.
+
+Please keep in mind that the oemof-files are saved with the name of their case and, if present, their sensitivity case. Changing values in the config-file or the input values will therefore will not generate a new oemof-file! When changing settings or values that are not sensitivity values, _restore_oemof_if_existant_ should be disabled to result in a new simulation!
 
 # Simulated cases
 * Base case OEM is by default performed without minimal loading of generators, enabling sizing of generators. If a minimal loading has to be taken into account, then the setting  **base_case_with_min_loading** fixes the generator capacity to the demand peak value (without security margin).
@@ -26,16 +26,21 @@ For this setting to work, **setting_save_oemofresults** also has to be set to Tr
 * Checking all operational modes (cases) to be analyzed in **simulated_cases**. A base case OEM to determine necessary capacities is always performed.
 
         simulated_cases = {
-            'mg_fixed': True, # dispatch with base oem capacities
-            'buyoff': False, # NOT IMPLEMENTED
-            'parallel': False,  # NOT IMPLEMENTED
-            'adapted': False,  # NOT IMPLEMENTED
-            'oem_interconnected': False,  # NOT IMPLEMENTED
-            'backupgrid': False,  # NOT IMPLEMENTED
-            'buysell': False,  # NOT IMPLEMENTED
+            'offgrid_fixed': True,            # dispatch with base oem capacities
+            'interconnected_buy': True,       # dispatch with interconnected main grid (only consumption)
+            'interconnected_buysell': True,   # dispatch with interconnected main grid (consumption+feedin)
+            'oem_grid_tied_mg': True,         # optimization of grid-tied mg (consumption+feedin)
+            'buyoff': False,                  # NOT IMPLEMENTED
+            'parallel': False,                # NOT IMPLEMENTED
+            'adapted': False,                 # NOT IMPLEMENTED
         }
 
 ## Additional settings
+
+* A sensitivity constraint is added with:
+
+        include_stability_constraint = True
+
 * Enabling / disabling supply shortage at the project site with **allow_shortage**, especially important when including noise. The maximal share of demand not supplied (shortage) and variable costs can be defined in input_values.py
 
         allow_shortage              = False
