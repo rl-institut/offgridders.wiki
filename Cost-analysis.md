@@ -30,7 +30,47 @@ The parameters specifying each of those components are
 
 In this list, the costs of grid extension, local distribution grid and project costs are not specified by variable investment costs. Project investment costs further do not have a specified lifetime and only have to be payed once.
 
-# Calculating annuities
+# Including costs in oemof optimization
 
-To simplify this large amount of data and enable it's integration into the oemof framework, the fixed annuity of each component is calculated. This foremost includes the CAPEX value of a component:
+To simplify this large amount of data and enable its integration into the oemof framework, the fixed annuity of each component is calculated. 
+
+First the CAPEX of each component has to be calculated. As this includes its first investment costs as well as re-investments based on it's lifetime and value at project end, an algorithm has to be used:
+
+        number_of_investments = int(round(project_life / lifetime))
+        # costs with quantity and import tax at t=0
+        first_time_investment = investment_t0 * (1+tax)
+        for count_of_replacements in range(0, number_of_investments):
+            # Very first investment is in year 0
+            if count_of_replacements == 0:
+                capex = first_time_investment
+            else:
+                # replacements taking place in year = number_of_replacement * lifetime
+                if count_of_replacements * lifetime != project_life:
+                    capex = capex + first_time_investment / ((1 + wacc) ** (count_of_replacements * lifetime))
+        # Substraction of component value at end of life with last replacement (= number_of_investments - 1)
+        if number_of_investments * lifetime > project_life:
+            last_investment = first_time_investment / ((1 + wacc) ** ((number_of_investments - 1) * lifetime))
+            linear_depreciation_last_investment = last_investment / lifetime
+            capex = capex -  linear_depreciation_last_investment * (number_of_investments * lifetime - project_life)
+
+The operation and management costs that have a fix annual value are summarized as OPEX:
+
+       annuity_factor = 1 / wacc - 1 / (wacc * (1 + wacc) ** project_life)
+       OPEX = annual O&M costs * annuity_factor
+
+The present cost are calculated by adding the CAPEX of a component to its OPEX: 
+
+       present cost = CAPEX + OPEX
+
+Factorized with the annuity factor, the annuity is calculated:
+
+       annuity = present costs / annuity factor
+
+In optimizations, the variable costs from the inputs are equal to the _variable_costs_ of a flow connected to a component. In investment mode, the annuity is equal to the _ep_costs_.
+
+
+
+
+
+
 
