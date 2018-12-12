@@ -50,12 +50,10 @@ To directly call values of flows from module, the constraint has to have the oem
 
         # genset capacity subject to oem
         if hasattr(model, "InvestmentFlow"): 
-                if isinstance(model.InvestmentFlow.invest[genset, el_bus].value, int):
-                    CAP_genset += model.InvestmentFlow.invest[genset, el_bus].value
+                CAP_genset += model.InvestmentFlow.invest[genset, el_bus]
         # genset capacity subject to dispatch
-        else: 
-            if isinstance( module.flows[genset, el_bus].nominal_capacity, int):
-                CAP_genset = module.flows[genset, el_bus].nominal_capacity
+        else:
+            CAP_genset = module.flows[genset, el_bus].nominal_capacity
 
 
 ### Directly accessing timestep values of flows 
@@ -74,13 +72,14 @@ To use a whole class of oemof-objects, it is possible to search for this class i
 
         import oemof
         ...
+        CAP_genset = 0
 
         # genset capacity subject to oem (Investment mode)
         if hasattr(model, "InvestmentFlow"):
             for i,o in model.InvestmentFlow:
                 if isinstance(i, oemof.solph.network.Transformer)  and str(o)=='bus_electricity_mg':
-                    if isinstance(model.InvestmentFlow.invest[i, o].value, int):
-                        potential_kW_genset_inverters += model.InvestmentFlow.invest[i,o].value
+                    CAP_genset += model.InvestmentFlow.invest[i,o]
+     
         
         # genset capacity subject to dispatch
         else: 
@@ -109,8 +108,54 @@ The code to access a specific transformer with the name 'transformer_fuel_genera
                 if str(i)=='transformer_fuel_generator' and str(o)=='bus_electricity_mg':
                     CAP_genset += module.flows[i, o].nominal_capacity
 
+# Final constraint:
+
+All blocks (1), (2) and (3) are included:
+
+        def stability_criterion(model, stability_limit, storage, sink_demand, genset, el_bus):
+            ## ------- Get CAP_genset ------- #
+            CAP_genset = 0
+            # genset capacity subject to oem
+            if hasattr(model, "InvestmentFlow"):     # todo: not all generators have variable capacities, only because there are *any* investments optimized
+                CAP_genset += model.InvestmentFlow.invest[genset, el_bus]
+            # genset capacity subject to oem
+            else:
+                CAP_genset += module.flows[genset, el_bus].nominal_capacity
+
+            def stability_rule(model, t):
+                ## ------- Get demand at t ------- #
+                demand = model.flow[el_bus,sink_demand,t]
+                ## ------- Get stored capacity storage at t------- #
+                storage_capacity = 0
+                if hasattr(model, "InvestmentFlow"): # Storage subject to OEM
+                    storage_capacity += model.GenericInvestmentStorageBlock.capacity[storage, t]
+                else: # Fixed storage subject to dispatch
+                    storage_capacity += model.GenericStorageBlock.capacity[storage, t]
+                # todo adjust if timestep not 1 hr
+                expr = CAP_genset + storage_capacity * storage.invest_relation_output_capacity\
+                       >= stability_limit * demand
+                return expr
+
+            model.stability_constraint = po.Constraint(model.TIMESTEPS, rule=stability_rule)
+
+            return model
+
+
+To verify the simulation and make sure, that the rule is properly included, the optimization results are later on tested:
+
+        boolean_test = [
+            genset_capacity + storage_capacity[t] * experiment['storage_Crate'] \
+            >= experiment['stability_limit'] * demand_profile[t]
+            for t in demand_profile.index]
+
+        if any(boolean_test) == False:
+            logging.info("ATTENTION: Stability criterion NOT fullfilled!")
+        else:
+            logging.info("Stability criterion is fullfilled.")
 
 ## Including the constraint into the oemof-model
+
+
 
 A constraint can be added to the oemof energysystem after adding all components and creating the model using solph:
 
