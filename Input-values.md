@@ -36,21 +36,17 @@ Same goes for allowed demand shortage (a setting in the config-file): define the
 
 The minimal renewable factor can currently only be defined for off-grid micro grids: The boundary is only included in the fuel source, while electricity consumed from the main grid would also have to be counted as non-renewable energy (at least partly).
 
-        'min_res_share':                0   # factor
-
-The distance to the main grid is not jet implemented, but will influence the break-even grid distance by influencing the main grid interconnection investment. 
-
-        'distance_to_grid':             10  # (NOT IMPLEMENTED) 
-
+        'min_renewable_share':                0   # factor
 
 # Main grid
 
-        'maingrid_distance':              10     # (not implemented)
-        'maingrid_extension_cost_investment':  15000  # /km (not implemented)
-        'maingrid_extension_cost_opex':        0      # /km/a (not implemented)
-        'maingrid_extension_lifetime':        0      # /km/a (not implemented)
-        'maingrid_electricity_price':     0.20   # /unit
-        'maingrid_feedin_tariff':         0.12   # /unit
+        'maingrid_distance':                   10     # km
+        'maingrid_extension_cost_investment':  15000  # /km 
+        'maingrid_extension_cost_opex':        0      # /km/a 
+        'maingrid_extension_lifetime':         0      # /km/a 
+        'maingrid_renewable_share':            0      # factor
+        'maingrid_electricity_price':          0.20   # /unit
+        'maingrid_feedin_tariff':              0.12   # /unit
 
 # Blackouts 
 
