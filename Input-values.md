@@ -20,11 +20,16 @@ Component costs are defined using above _wacc_ (used as discounting factor) as w
 
 Additional costs:
 
-        'project_cost_fix':    0  # -
-        'project_cost_opex':   0  # /a
+         'project_cost_fix':    0  # -
+         'project_cost_opex':   0  # /a
         
-# Constraints
+The distribution grid costs should be mentioned separately from the project costs to allow for certain operation modes (cases):
 
+         'distribution_grid_cost_investment': 0,  #
+         'distribution_grid_cost_opex':      50,  # /a
+         'distribution_grid_lifetime':       40,  # 
+
+# Constraints
 If the stability constraint is activated in the simulation settings [simulation settings](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file), the stability limit in terms of minimal share of demand that the system should be able to meet in case of volatilities by fossil-fuelled generation or battery discharge has to be defined:
 
         'stability_limit':     0.5 # factor of demand
@@ -87,7 +92,6 @@ The minimal renewable factor can currently only be defined for off-grid micro gr
         'pv_lifetime':             20   # a
 
 The PV system generation per kWp be based on a calculation with pvlib or can be provided by input parameters. The definition is not part of the dictionary list of simulation parameters.
-
 
 ## Pure calculation
 The pv system generation per kWp can be calculated based on Location
