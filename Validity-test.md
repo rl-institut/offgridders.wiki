@@ -1,10 +1,10 @@
 Cases currently analysed:
  
-* Base case off-grid OEM -> dispatch of same capacities doesn't work out
-* OEM of grid-tied MG
-* interconnected buy
-* interconnected buy-sell
-* sole main grid (no stability criterion)
+* **base_oem**: Base case off-grid OEM -> dispatch of same capacities doesn't work out
+* **oem_grid_tied_mg**: OEM of grid-tied MG
+* **interconnected_buy**: Base OEM interconnected with MG, buy (fix PCC)
+* **interconnected_buysell**:  Base OEM interconnected with MG, buy and sell (fix PCC)
+* **sole_maingrid**: Supply only by national grid (no stability criterion)
 
 -> But I need to adjust stability constraint again, as this locks pcc consumption directly to constraint, eventhough it only HAS TO BE POSSIBLE to consume from grid. Assuming this is the definition.
 
@@ -14,6 +14,12 @@ Cases currently analysed:
 * Main grid interconnection costs are included in all cases with interconnection
 * Slight difference in PCC capacity (oem_grid_tied, sole_maingrid), as capacity not  batch capacities are 
 
-# Dispatch off-grid with optimized capacities
+# base_oem
 
-# Dispatch grid-connected MG with optimized capacities
+# interconnected_buy
+
+# interconnected_sell
+
+# sole_maingrid
+
+# oem_grid_tied_mg
