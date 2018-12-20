@@ -13,7 +13,7 @@ Cases currently analysed:
 
 * Distribution grid costs are included in all cases
 * Main grid interconnection costs are included in all cases with interconnection
-* Slight difference in PCC capacity (oem_grid_tied, sole_maingrid), as capacity not  batch capacities are 
+* Slight difference in PCC capacity (oem_grid_tied, sole_maingrid), as capacity not batch capacities are 
 
 # base_oem
 
