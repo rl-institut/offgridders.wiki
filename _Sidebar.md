@@ -34,7 +34,6 @@
 
 [Validity test](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Validity-test)
 
-[File overview](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/File-overview)
 [Solar irradiation and pv generation](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Solar-irradiation-and-pv-generation)
 
 [Load profile](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Load-profile)
