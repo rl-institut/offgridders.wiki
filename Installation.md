@@ -8,19 +8,19 @@ To set-up oesmot, follow the steps below:
 
 * Open Anaconda prompt, create and activate environment
 
-    conda create -n [your_env_name] python=3.5
-    activate [your env_name]
+    `conda create -n [your_env_name] python=3.5`
+    `activate [your env_name]`
 
 * Install required packages from requirements.txt file using pip
 
-    pip install -r requirements.txt
+    `pip install -r requirements.txt`
 
 * Check if requirements were installed with
 
-    pip list
+    `pip list`
 
 * Test your set-up by executing oesmot with the included test-files: 
 
-    python A_main_script.py ./inputs/test_input_template.xlsx
+    `python A_main_script.py ./inputs/test_input_template.xlsx`
 
     This should overwrite the simulation_results/test folder included in your downloaded release. Check for error messages or termination of execution. Delete the folder and execute again to be sure that the tool works.
