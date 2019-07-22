@@ -1,16 +1,15 @@
 _Welcome to the simulator_grid-connected_micro_grid wiki!_
 
-The **Open Electricity System Modelling and Optimization Tool (oesmot)**, based on python3, simulates an user-defined electricity supply system and performs an optimization of the system's capacities as well as a dispatch-optimization of the optimized assets, utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)). 
+The **Open Electricity System Modelling and Optimization Tool (oesmot)**, based on python3, simulates an user-defined electricity supply system and performs an optimization of the system's capacities as well as a dispatch-optimization of the optimized assets, utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)). Exemplary electricity systems that can be simulated are:
 
-* **OEM resulting in the base case**: Off-grid micro grid with PV, storage and generator(overview of the energy system [here](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Energy-system:-Off-grid-micro-grid-system)). 
-    * Without generator with minimal loading
-    * With generator with minimal loading (fix capacity)
+* Fossil-fuelled micro grid
+* Hybridized micro grid, utilizing PV, wind and/or storage
+* Off- as well as on-grid micro grid
+* Standalone solutions with low capacity (eg. SHS)
+* Backup electricity supply systems ensuring reliable supply of consumers connected to weak grids
 
-* **Dispatch optimization of off-grid micro grid** with base case capacities
-
-* **Off-grid micro grid** with base case capacities **interconnecting with national grid**
-    * Only consumption from national grid
-    * Consumption from and feed-in to national grid 
+A description of these different electricity systems is provided in [Exemplary electricity supply systems]().
+ 
 
 Features:
 
