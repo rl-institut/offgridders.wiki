@@ -24,8 +24,7 @@ Connected to the DC-bus are the following components:
 capacity in kW p can be optimized. Efficiency and system losses are not parameters of
 the simulation, but rather have to be included in the provided time series.
 * Battery storage, modeled with a constant throughput-efficiency, maximum charge-
-and discharge per
-* time step defined through attributed C-rates, as well as minimal and maximal SOC.
+and discharge per time step defined through attributed C-rates, as well as minimal and maximal SOC.
 The installed capacity (kWh) and power output (kW) can be optimized.
 * DC demand as a time series in kWh.
 * Excess and shortage sink required due to oemof-terminology.
