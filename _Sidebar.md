@@ -1,8 +1,10 @@
-[Home](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki)
-
 **Introducing the tool**
 
-[Base case: Off grid micro grid](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Base-case:-Off-grid-micro-grid)
+[Short oesmot introduction (Home)](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki)
+
+[Installation](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Installation)
+
+[Definition of electricity supply system](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Base-case:-Off-grid-micro-grid)
 
 [Optional cases: Operational modes](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Optional-cases:-Operational-modes)
 
