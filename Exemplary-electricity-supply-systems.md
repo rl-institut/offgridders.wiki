@@ -1,4 +1,4 @@
-**This section has to be worked and / updated**
+**to be updated**
 
 Currently, following operational modes will be analyzed, mostly with capacities resulting from the [base case](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Base-case:-Off-grid-micro-grid):
 
