@@ -1,4 +1,4 @@
-**This section has to be worked and / updated**
+**to be updated**
 
 The sensitivity analysis is based on parameters (input values) that can be set as constants or as intervals:
 
