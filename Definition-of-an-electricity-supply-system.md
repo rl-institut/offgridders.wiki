@@ -1,3 +1,5 @@
+![Flowchart of the micro grid simulation tool](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/mg_tool_overview.png)
+
 **add info on storage, pv, etc**
 
 While the simulation tool will later analyze a multitude of operational modes of micro grids interconnected to an unreliable national grid, its main focus is currently to optimize the energy mix of an off-grid micro grid system. Later on, this OEM will pose the base case of the study.
@@ -15,6 +17,8 @@ Overall, following input data is utilized for the simulation:
 The current micro grid system optimized by oemof can be visualized with the following flowchart: 
 
 ![Energy system flowchart - bus, flows, objects](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/energysystem.jpg)
+
+
 
 # Simulation of components
 
