@@ -1,3 +1,4 @@
+**to be updated**
 Cases currently analysed:
  
 * **base_oem**: Base case off-grid OEM -> dispatch of same capacities doesn't work out
