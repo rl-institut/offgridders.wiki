@@ -6,7 +6,7 @@
 
 [Definition of electricity supply system](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Base-case:-Off-grid-micro-grid)
 
-[Optional cases: Operational modes](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Optional-cases:-Operational-modes)
+[Examplary electricity systems](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Optional-cases:-Operational-modes)
 
 [Results](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Results)
 
