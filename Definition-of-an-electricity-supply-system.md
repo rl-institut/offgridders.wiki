@@ -17,8 +17,9 @@ The simulation tool outline is provided with the graph below:
 
 To model and optimize energy systems, and specifically MG’s, an AC- as well as DC-bus with
 a multitude of components are integrated in the tool. A visualization of the tool’s structure
-can be found in Figure 3.2. The components and their technological parameters shall be
+can be found below. The components and their technological parameters shall be
 presented in the proceeding paragraphs.
+
 Connected to the DC-bus are the following components:
 * PV plant, modelled based on a feed-in time series in kWh/kW p,inst . The installed
 capacity in kW p can be optimized. Efficiency and system losses are not parameters of
@@ -44,6 +45,7 @@ can allow an electricity flow only when the grid is available. This is defined t
 Boolean time series, in which 1 indicates grid availability and 0 an outage.
 * AC demand as a time series in kWh.
 * Excess and shortage sink required due to oemof-terminology.
+
 It is possible to optimize the dispatch of fixed capacities or to determine the optimal capacities
 of an energy system with or without connection to a central grid. It is not possible to directly
 define the used component capacities, apart from the diesel generator and the PCC, both of
