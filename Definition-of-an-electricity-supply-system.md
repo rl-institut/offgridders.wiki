@@ -52,11 +52,3 @@ define the used component capacities, apart from the diesel generator and the PC
 which can be sized based on a ratio of peak demand.
 
 ![Electricity supply system, almost all assets can be de-activated](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/oemof_diagram_ac_dc_bus.jpg)
-
-# Simulation of components
-
-## Fossil-fuelled generators
-
-## PV panels
-
-## Storage
