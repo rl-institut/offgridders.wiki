@@ -31,6 +31,7 @@ The parameters specifying each of those components are
 In this list, the costs of grid extension, local distribution grid and project costs are not specified by variable investment costs. Project investment costs further do not have a specified lifetime and only have to be payed once.
 
 # Including costs in oemof optimization
+**to be updated**
 
 To simplify this large amount of data and enable its integration into the oemof framework, the fixed annuity of each component is calculated. 
 
