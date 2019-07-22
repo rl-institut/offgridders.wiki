@@ -31,3 +31,7 @@ Features:
 The simulation results can be saved as .oemof files, and they are summarized in an .csv file.
 
 ![Flowchart of the micro grid simulation tool](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/29.11_Zambia_Blackouts/github_wiki/mg_tool_overview.jpg)
+
+The following wiki is largely based upon methodology description in the master thesis of Martha Hoffmann:
+
+    Martha Hoffmann: Optimizing the Design of Off-Grid Micro Grids Facing Interconnection with an Unreliable Central Grid Utilizing an Open-Source Simulation Tool, June 2019, Reiner Lemoine Institut and Technologische Universität Berlin
