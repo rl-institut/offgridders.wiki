@@ -25,25 +25,21 @@ A description of these different electricity systems is provided in [github wiki
 # Features of oesmot
 The features of the simulation tool can be summarized with:
 
-
 * **Versatile application and scenario definition**. Through scenario definitions, a
 multitude of energy system models (cases) can be defined. The energy system model’s
 capacity and their dispatch are optimized. All energy systems can be simulated that
 can be reduced to a combination of the following components: AC and/or DC demand,
-generator, photovoltaic (PV) panels, storage, inverters, rectifiers, wind plant and con-
-nection to a national grid.
+generator, photovoltaic (PV) panels, storage, inverters, rectifiers, wind plant and connection to a national grid.
 
 * **User-friendly interface**. All simulation parameters, project locations and scenarios
-can be defined within a single excel file. The time series connected to one or mul-
-tiple project locations can be defined in one or multiple .csv file(s). Even though it
+can be defined within a single excel file (comp. [github wiki: **Configurations**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file)). The time series connected to one or multiple project locations can be defined in one or multiple .csv file(s). Even though it
 is necessary to install Python as well as required packages and execute the tool via a
 command-line interface (e.g. miniconda), this should enable users without programming
 experience to use the tool without having to edit any of the provided code.
 
 * **Multitude of input parameters, sensitivity analysis**. Numerous parameters can
 be defined to characterize the electricity solution to be simulated, including many
-techno-economical parameters (see [github wiki: Input parameters](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Input-values)). A sensitivity analysis of any parameter can evaluate
-its influence on the overall optimization results. The simulation can run for any time
+techno-economical parameters (see [github wiki: Input parameters](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Input-values)). A sensitivity analysis of any parameter can evaluate its influence on the overall optimization results. The simulation can run for any time
 period between one day and a year with hourly time steps.
 
 * **Multiple project sites**. Multiple locations with specific time series, e.g. AC or
@@ -54,8 +50,7 @@ template. A location-specific definition of input parameters is possible.
 series can be saved and used to restart simulations, e.g. if a simulation aborts. This
 can, especially during a multi-parameter sensitivity analysis, save computing time.
 
-* **Automatically generated graphs**. To visualize the dispatch of the optimized com-
-ponents, it is possible to generate and save graphs displaying the storage’s charging
+* **Automatically generated graphs**. To visualize the dispatch of the optimized components, it is possible to generate and save graphs displaying the storage’s charging
 process and more importantly the electricity flows, SOC and grid availability of the
 system. They can be saved as .png files displaying the whole analyzed time period as
 well as five exemplary days and as time series in .csv files.
@@ -67,11 +62,7 @@ with other solvers suitable for Pyomo.
 * **Additional constraints**. To ensure technological reliability of the system, a static
 stability constraint can be applied. A minimal renewable share can also be required.
 
-* A set of [**configurations**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Configuration-file) can specify the simulation settings (in-/outputs, oemof settings)
-
-* Additional cases (eg. additional components, main grid interconnection) can be defined utilizing the [internal oemof **component library**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Component-library:-oemof_generatemodel.py).
-
-* **Fast computation** - the OEM takes 40 +/-5 seconds for a year with hourly values, while the dispatch analysis (without nonconvex flow) takes 19 +/-1 seconds. With a nonconvex flow (here: generator minimal loading) the dispatch optimization takes about 40 seconds, while the OEM takes as long as 360 seconds.
+* **Fast computation**. A capacity and dispatch optimization takes 40 +/-5 seconds for a year with hourly values.
 
 This description is largely based upon the methodology chapter of Martha Hoffmann's master thesis:
 
