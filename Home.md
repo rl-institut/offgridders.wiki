@@ -1,7 +1,15 @@
 _Welcome to the simulator_grid-connected_micro_grid wiki!_
 
-The **Open Electricity System Modelling and Optimization Tool (oesmot)**, based on python3, simulates an user-defined electricity supply system and performs an optimization of the system's capacities as well as a dispatch-optimization of the optimized assets, utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)). 
+The **Open Electricity System Modelling and Optimization Tool (oesmot)**, based on python3, simulates an user-defined electricity supply system and performs an optimization of the system's capacities as well as a dispatch-optimization of the optimized assets, utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)). The system can be defined using:
 
+* AC- and DC-demand
+* Inverters and rectifiers connecting AC- and DC-bus
+* Electricity storage system
+* PV panels
+* Wind plant
+* Diesel generator
+* Connection to a central electricity grid (optional: intermittent blackouts)
+* Contraints: supply shortage, renewable share, stability constraint
 
 A detailed description of all components defining an electricity system in oesmot is provided in [Definition of an electricity supply system](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Definition-of-an-electricity-supply-system). Based on these components, 
 exemplary electricity systems that can be simulated are:
@@ -13,9 +21,8 @@ exemplary electricity systems that can be simulated are:
 * Backup electricity supply systems ensuring reliable supply of consumers connected to weak grids
 
 A description of these different electricity systems is provided in [Exemplary electricity supply systems](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Exemplary-electricity-supply-systems). 
- 
 
-Features:
+The features of the simulation tool can be summarized with:
 
 * Multitude of [**input parameters**](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Input-values).
 
