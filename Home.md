@@ -1,6 +1,6 @@
 _Welcome to the simulator_grid-connected_micro_grid wiki!_
 
-The micro grid simulator is a python3 tool utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)) to optimize micro grid systems and perform a dispatch-optimization of the optimized system. 
+The **Open Electricity System Modelling and Optimization Tool (oesmot)**, based on python3, simulates an user-defined electricity supply system and performs an optimization of the system's capacities as well as a dispatch-optimization of the optimized assets, utilizing the Open Energy Modelling Framework ([Website](https://oemof.org/)) ([Code](https://github.com/oemof)). 
 
 * **OEM resulting in the base case**: Off-grid micro grid with PV, storage and generator(overview of the energy system [here](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Energy-system:-Off-grid-micro-grid-system)). 
     * Without generator with minimal loading
