@@ -1,4 +1,4 @@
-**This section has to be worked and / updated**
+**to be updated**
 
 The evaluation of the oemof-results is case-specific.
 
