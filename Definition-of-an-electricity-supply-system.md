@@ -1,5 +1,7 @@
 ![Flowchart of the micro grid simulation tool](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/mg_tool_overview.png)
 
+![Electricity supply system, almost all assets can be de-activated](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/oemof_diagram_ac_dc_bus.jpg)
+
 **add info on storage, pv, etc**
 
 While the simulation tool will later analyze a multitude of operational modes of micro grids interconnected to an unreliable national grid, its main focus is currently to optimize the energy mix of an off-grid micro grid system. Later on, this OEM will pose the base case of the study.
