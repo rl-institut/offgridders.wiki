@@ -4,7 +4,7 @@
 
 [Installation](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Installation)
 
-[Definition of an electricity supply system](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Base-case:-Off-grid-micro-grid)
+[Definition of an electricity supply system](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Definition-of-an-electricity-supply-system)
 
 [Exemplary electricity supply systems](https://github.com/smartie2076/simulator_grid-connected_micro_grid/wiki/Exemplary-electricity-supply-systems)
 
