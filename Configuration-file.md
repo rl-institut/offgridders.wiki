@@ -1,3 +1,5 @@
+**to be updated, mostly accurate**
+
 The configuration file enables the user to adapt the simulation to ones need, as listed below. The input file should, however, not be overlooked, as it summarizes all simulation input data and especially enables a sensitivity analysis of a number of parameters. This file and the sensitivity parameters will be discussed in separate Wiki entries each.
 
 # Coding mode
