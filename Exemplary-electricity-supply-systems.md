@@ -32,3 +32,13 @@ An interconnection with the main grid  allows consumption from as well as feed-i
 #  Optimal local capacities for off-grid site with national grid access
 
 An optimization of backup-capacities of an off-grid site already connected to a blackout-ridden national grid is performed.
+
+[Diesel generator supply](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/diesel_mg_4days.png)
+
+[PV-Diesel micro grid, no storage](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/pv-diesel-mg_4days.png)
+
+[Hybrid micro grid (PV, storage)](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/pv-diesel-storage-mg_4days.png)
+
+[Hybrid micro grid (PV, wind, storage)](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/pv-wind-storage-diesel-mg_4days.png)
+
+[Hybrid micro grid (PV, storage), connected to central grid with intermittent blackouts](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/ongrid_mg_cons_4days.png)
