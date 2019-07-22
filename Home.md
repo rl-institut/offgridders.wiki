@@ -30,7 +30,7 @@ Features:
 
 The simulation results can be saved as .oemof files, and they are summarized in an .csv file.
 
-![Flowchart of the micro grid simulation tool](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/29.11_Zambia_Blackouts/github_wiki/mg_tool_overview.jpg)
+![Flowchart of the micro grid simulation tool](https://github.com/smartie2076/simulator_grid-connected_micro_grid/blob/master/github_wiki/mg_tool_overview.png)
 
 The following wiki is largely based upon the methodology chapter of Martha Hoffmann's master thesis:
 
