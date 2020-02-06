@@ -13,6 +13,7 @@ The user of the tool can use the default values given in the test_input_template
 
 Moreover, the MCA allows to choose which parameters included in the sensitivity analysis are also included and displayed in the MCA. Finally, it can be useful to see plotted the evaluations of all electrification solutions regarding one specific criterion.
 
+
 ## Code structure
 Two files of the code folder are used for the MCA: H0_multicriteria_analysis.py and H1_multicriteria_functions.py.
 Each important section of the code has been commented to allow full understanding.
