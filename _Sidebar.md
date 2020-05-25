@@ -2,8 +2,6 @@
 
 [Short oesmot introduction (Home)](https://github.com/smartie2076/offgridders/wiki)
 
-[Installation](https://github.com/smartie2076/offgridders/wiki/Installation)
-
 [Definition of an electricity supply system](https://github.com/smartie2076/offgridders/wiki/Definition-of-an-electricity-supply-system)
 
 [Exemplary electricity supply systems](https://github.com/smartie2076/offgridders/wiki/Exemplary-electricity-supply-systems)
